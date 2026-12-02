@@ -20,7 +20,7 @@ cargo fmt
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --release
 ```
-CI runs the same three (plus a no-TLS build). Windows x86-64 is the only platform the maintainer has run natively; Linux/macOS CI jobs are informational until green.
+CI runs the same three (plus a no-TLS build). Windows x86-64 is the only platform the maintainer has run by hand; Linux/macOS pass the CI suite but lack live validation.
 
 ## Licensing
 By contributing you agree your work is released under the MIT license. Only submit code you wrote or that carries a compatible license; add third-party attribution to `THIRD_PARTY_NOTICES.md`.

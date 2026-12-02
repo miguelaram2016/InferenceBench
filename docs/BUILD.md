@@ -26,7 +26,7 @@ Why ring is kept as default: it is what reqwest's rustls feature uses, validates
 | Windows x86-64 (maintainer's machine) | yes, default TLS | yes: 112 unit + 16 e2e + 8 pack parity pass (v0.2.0-alpha); clippy and fmt clean | yes: llama.cpp, Basalt, tqserve (earlier runs), NVML telemetry |
 | Linux x86-64 | cross *check* only for no-TLS; default TLS build **not attempted** (not attempted locally) | **no** | **no** |
 | macOS ARM64 | cross *check* passes for no-TLS and `native-tls`; default TLS not attempted | **no** | **no**; NVML does not exist there, telemetry is reported unavailable (code path untested on a Mac) |
-CI (`.github/workflows/ci.yml`) builds and tests all three natively without Python, and runs on every push, but the Linux and macOS jobs are informational (`continue-on-error`) until they are green. Treat Linux and macOS as unverified until the CI badge for those jobs and a human run on those machines say otherwise.
+CI (`.github/workflows/ci.yml`) builds and tests all three natively without Python, and runs on every push, and all three pass as of 2026-12-02. That is automated-test evidence only: Linux and macOS have had no live-runtime validation by a human.
 
 ## Portable artifacts
 The only prebuilt binary is the Windows x86-64 zip on the GitHub release. Linux and macOS: build from source (`cargo build --release --bins`) or download the CI artifact when those jobs are green.

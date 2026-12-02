@@ -6,7 +6,7 @@ InferenceBench is an open-source, Rust-native command-line toolkit for measuring
 
 [Download the alpha](https://github.com/miguelaram2016/InferenceBench/releases/tag/v0.2.0-alpha) · [Quick start](#quick-start) · [Methodology](docs/METHODOLOGY.md) · [Contribute](#contributing)
 
-> **Early alpha — v0.2.0-alpha, MIT licensed.** Windows x86-64 is the validated platform. Linux CI has a known failure; macOS validation is incomplete. Three inference runtimes have undergone live protocol testing on earlier builds. See [compatibility](#compatibility-and-platform-status) before relying on results.
+
 
 ## Why InferenceBench?
 
@@ -148,8 +148,8 @@ Live tests were performed on November 28, 2026, before subsequent optimizations;
 | Platform | Alpha release status |
 |---|---|
 | Windows x86-64 | Native tests passed; prebuilt release available |
-| Linux | CI has a known process-tree timeout test failure ([#1](https://github.com/miguelaram2016/InferenceBench/issues/1)); full validation pending |
-| macOS | CI did not complete ([#2](https://github.com/miguelaram2016/InferenceBench/issues/2)); validation pending |
+| Linux | CI builds and passes the full test suite (Ubuntu, 2026-12-02, [run](https://github.com/miguelaram2016/InferenceBench/actions/runs/46992618276)); no live runtime validation; no prebuilt binary ([#1](https://github.com/miguelaram2016/InferenceBench/issues/1)) |
+| macOS (arm64) | CI builds and passes the full test suite (same run); NVML telemetry unavailable by design; no live runtime validation; no prebuilt binary ([#2](https://github.com/miguelaram2016/InferenceBench/issues/2)) |
 
 See [GitHub Actions](https://github.com/miguelaram2016/InferenceBench/actions) for current CI status.
 

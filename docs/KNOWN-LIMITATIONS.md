@@ -8,7 +8,7 @@
 - `fetch` and `pack` (selective range download, model patching): refuse to run unless `IB_EXPERIMENTAL=1`. Known unfixed: whole-response buffering, no range/size bound, a same-length existing file is trusted and hashed as if upstream. Do not use on untrusted servers or for verification claims.
 
 ## Not validated (do not assume)
-- **Linux and macOS**: never built or run natively; only Windows-hosted `cargo check` for no-TLS and native-TLS. CI jobs for them exist in `.github/workflows/ci.yml`; check the latest run for their actual state.
+- **Linux and macOS**: never built or run natively; only Windows-hosted `cargo check` for no-TLS and native-TLS. CI (Ubuntu, macOS arm64) passes the automated suite as of 2026-12-02; no live-runtime validation.
 - **Post-optimization live runtime performance**: Basalt and tqserve were not re-run after the SSE changes; llama.cpp was run once co-resident (decode-bias only).
 - Worker-count effect on latency, telemetry overhead bound, the 76 -> 121 ns/event framing change (not profiled), single-stream max-rate +4%.
 - Container isolation on rootless Docker, Linux, macOS; CPU/pids limits are unexercised.
