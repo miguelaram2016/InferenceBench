@@ -941,8 +941,14 @@ mod pin_tests {
         }
         let pidfile =
             std::env::temp_dir().join(format!("ib-gc-{}-{}", std::process::id(), nonce()));
+        // The trusted sandbox clears the environment, which leaves `sys.executable` empty on Linux: use a fixed binary there.
+        let grandchild = if cfg!(windows) {
+            "sys.executable, '-c', 'import time; time.sleep(120)'"
+        } else {
+            "'/bin/sleep', '120'"
+        };
         let code = format!(
-            "import subprocess, sys, time\nc = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\nopen(r'{}', 'w').write(str(c.pid))\ntime.sleep(120)",
+            "import subprocess, sys, time\nc = subprocess.Popen([{grandchild}])\nopen(r'{}', 'w').write(str(c.pid))\ntime.sleep(120)",
             pidfile.display()
         );
         let r = run_with(&trusted(2), &code);
