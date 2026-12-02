@@ -1,6 +1,6 @@
 # Spec: `hermes-long`, the longer agentic suite (NOT IMPLEMENTED)
 
-Status: requirements only, written by the Study session for the InferenceBench lead. It is deliberately separate from `hermes-short` (toolkits/hermes-suite): different suite id, own version line, never pooled in an aggregate. Do not extend `hermes-short` into this.
+Status: requirements only, written as a design note. It is deliberately separate from `hermes-short` (toolkits/hermes-suite): different suite id, own version line, never pooled in an aggregate. Do not extend `hermes-short` into this.
 
 ## Why a second suite
 `hermes-short` trials last 4-15 s, touch a few files, and the model is its own judge only through small checkers. It cannot show whether a model finishes a multi-hour-equivalent engineering job, recovers from its own wrong turns, or fakes success. Its `needle` task does not test long context at all (Hermes returns bounded file chunks).

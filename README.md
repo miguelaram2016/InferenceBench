@@ -92,13 +92,34 @@ In terminal 2, from the same directory:
 .\target\release\inferencebench.exe report demo-run
 ```
 
-Use a new output directory for each run. When finished, stop the mock server in terminal 1 with Ctrl+C.
+`run` also prints one long JSON summary line; the files above are the durable output. Use a new output directory for each run. When finished, stop the mock server in terminal 1 with Ctrl+C.
+
+#### Real terminal output
+
+Captured 2026-12-02 from a clean clone at commit `a0d6434` (Windows 11), running exactly the commands above through a script that records each command's real stdout. The `>` prompt and `[exit N]` lines were added by that script; the program output is unedited apart from the truncation below. One very long JSON summary line printed by `run` is truncated. Timings are from a synthetic server and are not model performance. A sanitized copy of such a run is in [datasets/mock-pipeline-2026-12-02](datasets/mock-pipeline-2026-12-02/README.md).
+
+```text
+> .\target\release\ib-mock.exe --port 18765 --tokens 128 --interval-us 2000
+LISTENING 18765
+> .\target\release\inferencebench.exe run --config examples/quickstart-mock.json --out demo-run
+chat: {"aggregate_output_tokens_per_second":1163.2147643760254,"cache":{"cached_prompt_tokens":0,"observations":32,"prompt_toke ... [long JSON summary line truncated]
+[exit 0]
+> .\target\release\inferencebench.exe validate demo-run/records.jsonl
+all records valid
+[exit 0]
+> .\target\release\inferencebench.exe report demo-run
+== demo-run
+chat             ok 32/32 canc 0 trunc 0.0 chk 0/0 skip 0 ttft_p50 0.4 first_tok_p50 0.4 cdec 291.8(n=32) sdec 291.8 spre 1000.0 reqtps 291.4 pcf null
+{   "error": null,   "finished_epoch_ms": 1796247408579,   "status": "complete" }
+[exit 0]
+```
 
 The alpha release's recorded synthetic smoke test completed **32/32 measured requests**, with no cancellations or truncations, and its records passed validation. The example above exercises the same pipeline; it is not a real-model performance test. Timing values vary by machine.
 
 | Output | Contents |
 |---|---|
 | `records.jsonl` | Standardized benchmark records |
+| `manifest.json`, `status.json`, `windows.json`, `code_exec.json` | Run bookkeeping (manifest, completion status, measured window, grader status) |
 | `requests.jsonl` | Individual request measurements |
 | `summary.json` | Workload summaries and metric sources |
 | `provenance.json` | Recorded environment and configuration details |
@@ -180,7 +201,7 @@ InferenceBench is intentionally public at an early stage. Testing on hardware an
 - Help validate [vLLM](https://github.com/miguelaram2016/InferenceBench/issues/3), [SGLang](https://github.com/miguelaram2016/InferenceBench/issues/4) or [hosted endpoints](https://github.com/miguelaram2016/InferenceBench/issues/5).
 - Browse [good first issues](https://github.com/miguelaram2016/InferenceBench/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or start a [discussion](https://github.com/miguelaram2016/InferenceBench/discussions).
 
-Feedback about measurement accuracy, reproducibility and documentation is as welcome as code. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting results or a pull request.
+Feedback about measurement accuracy, reproducibility and documentation is as welcome as code. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before submitting results or a pull request.
 
 ## Documentation
 
@@ -194,6 +215,8 @@ Feedback about measurement accuracy, reproducibility and documentation is as wel
 | [Roadmap](ROADMAP.md) | Planned improvements |
 | [Changelog](CHANGELOG.md) | Release changes |
 | [Security](SECURITY.md) | Security policy |
+| [Code of conduct](CODE_OF_CONDUCT.md) | Community expectations |
+| [Sample dataset](datasets/mock-pipeline-2026-12-02/README.md) | Sanitized synthetic-server run with config and hardware metadata |
 
 ## License
 

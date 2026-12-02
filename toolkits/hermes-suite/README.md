@@ -21,14 +21,14 @@ Output: `results/hermes-<tag>.jsonl` (one `config` row, one `task` row per trial
 Cache reuse is read from the server's optional `/metrics` endpoint (Basalt format, rows with `prompt_tokens`/`reused`). If the endpoint has none, reuse is recorded as **unavailable**, never zero.
 
 ## Import to ib.record/1 and verify
-Build once: `cargo build --release --bin ib-hermes-import` (use a separate `CARGO_TARGET_DIR` if another session is building).
+Build once: `cargo build --release --bins`.
 ```
 # describe the candidate: write a context JSON with runs.<tag> (model hash, runtime version, launch args, sampling, thinking, speculative)
-ib-hermes-import import results/hermes-<tag>.jsonl records/hermes--<tag>.jsonl --meta contexts/<yours>.json   # re-running is a no-op; a changed source refuses to overwrite
+inferencebench hermes import results/hermes-<tag>.jsonl records/hermes--<tag>.jsonl --meta contexts/<yours>.json   # re-running is a no-op; a changed source refuses to overwrite
 inferencebench validate records/hermes--*.jsonl
 inferencebench export --out <new-dir> records/hermes--*.jsonl      # sanitized copy for sharing; leak-scanned
 ```
-Reproduction check against a reference aggregator (not published): `ib-hermes-import verify <hermes-summary.json> records/hermes--*.jsonl`. This recomputes success, wall time, tokens, calls, tool-error rate, duplicates, excess calls, cache reuse from the imported trial records and fails on any difference.
+Reproduction check against a reference aggregator (not published): `inferencebench hermes verify <hermes-summary.json> records/hermes--*.jsonl`. This recomputes success, wall time, tokens, calls, tool-error rate, duplicates, excess calls, cache reuse from the imported trial records and fails on any difference.
 
 ## Meta file (`--meta`) fields
 `suite`, `harness`, `machine` (cpu, memory, gpus[name, driver, memory_total_mib]), `caveats[]`, and per tag under `runs.<tag>`: `model` (id, revision, quantization, file{basename,size_bytes,sha256}), `runtime` (name, version, launch_args), `sampling` (temperature, max_tokens, seed, thinking), `speculative`, `manifest`, `note`, `caveats[]`. Anything unknown must be `{"status": "not_recorded"}`; do not guess. Use the key `machine`, not `system`: the exporter blanks `system`.

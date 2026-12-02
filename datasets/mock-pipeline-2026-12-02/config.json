@@ -1,0 +1,17 @@
+{
+  "runtime": "mock",
+  "endpoint": "http://127.0.0.1:18765/v1",
+  "model": "mock",
+  "timeout_secs": 30,
+  "reasoning_mode": "off",
+  "workloads": [
+    {
+      "name": "chat",
+      "prompt": "hi",
+      "requests": 32,
+      "warmup": 2,
+      "concurrency": 4,
+      "max_tokens": 128
+    }
+  ]
+}

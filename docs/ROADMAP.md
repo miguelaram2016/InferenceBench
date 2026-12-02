@@ -17,7 +17,7 @@ Priorities set by the maintainer: Qwen reasoning efficiency, long-running agenti
 ## C. Long-running agentic workloads
 - done: scripted tool loop workload; Hermes short suite (`hermes-short` 1.0.0, 96 imported trials, aggregates reproduced); native importer and verifier.
 - next: **`hermes-long`** per AGENTIC-LONG-SPEC.md (multi-hour, checkpointed, resumable, cache-pressure aware), recording per-turn latency, context growth, compaction events, cache hit rate over time.
-- next: the harness must be portable (no hard-coded Windows paths) so it runs on machine B and the Mac; selftest in CI.
+- next: the harness must be portable (no hard-coded Windows paths) so it runs on Linux and macOS; selftest in CI.
 - later: Rust-native harness replacing the Python one if the Python dependency (pytest for fixtures) proves limiting.
 
 ## D. Engine quality (always on)

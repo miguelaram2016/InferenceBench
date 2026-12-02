@@ -13,7 +13,7 @@
 | vLLM, SGLang, any other OpenAI-compatible server | - | protocol only | - | - | - | - | - | - | - | **planned** (not run) |
 | Remote/hosted endpoints | - | same protocol | - | - | - | - | - | - | - | **planned**; `api_key_env` supported, telemetry is client-host only |
 
-Numbers from these runs (decode, TTFT, cache, acceptance, checks) are produced by `scripts/validation_table.py`; they are validation evidence for the *tool*, not a runtime ranking (different models, GPUs and context sizes).
+Numbers from these runs (decode, TTFT, cache, acceptance, checks) were produced by `reference/python/scripts/validation_table.py` from private raw records (not published); they are validation evidence for the *tool*, not a runtime ranking (different models, GPUs and context sizes).
 
 | run | client decode tok/s (200-token chat, n) | server decode tok/s | client/server | request tok/s | cold TTFT -> warm TTFT at largest level (cached/prompt tokens) | draft acceptance (server-reported) | checks passed/expected (math, json, code, tool-call) | cancel follow-up ok |
 |---|---|---|---|---|---|---|---|---|
@@ -34,10 +34,10 @@ export IB_API_KEY="$(cat <printed key file>)"
 ./target/release/inferencebench report data/runs/llama-run                 # add --markdown for the table above
 ./target/release/ib-scratch --config scratch.json stop llama               # then confirm GPU memory is back to idle
 ```
-Hardware-dependent: the configs name this machine's model paths, ports and GPU indices; edit them. Results are private (`data/` is gitignored). The three validated runs above were produced with the earlier Python launcher; the Rust `ib-scratch` was verified separately on llama.cpp (start, health, stop) and a Rust-only re-run of Basalt/tqserve is **pending**: its approval prompt timed out and was treated as a refusal.
+Hardware-dependent: the `examples/live-*.json` configs contain placeholder model paths, ports and GPU indices (`<models>/...`); edit them for your setup. Raw results of the validated runs are not published. The three validated runs were produced with an earlier Python launcher; the Rust `ib-scratch` was verified separately on llama.cpp only (start, health, stop). A Rust-only re-run of Basalt/tqserve has **not** been done.
 
 ## llama.cpp on the latest native stack (2026-11-28, co-resident run)
-Same llama.cpp b12600 + Qwen3.5-9B Q4_K_M, isolated to the RTX 3060 Ti with `CUDA_VISIBLE_DEVICES=1` while a production Basalt instance held the RTX 5090 (5090 memory unchanged at 22.76 GB before/during/after; production health stayed ok). **Co-resident workload test: CPU/RAM were shared with production, so it is not comparable to the idle baselines for latency or CPU.** Build under test: after the typed SSE parse and 1-worker default (`aaccfc7` + later commits). python_exec was skipped (disabled by default).
+Same llama.cpp b12600 + Qwen3.5-9B Q4_K_M, isolated to the RTX 3060 Ti with `CUDA_VISIBLE_DEVICES=1` while another inference server was running on the RTX 5090. **Co-resident test: CPU/RAM were shared with that workload, so it is not comparable to the idle baselines for latency or CPU.** Build under test: after the typed SSE parse and 1-worker default (`aaccfc7` + later commits). python_exec was skipped (disabled by default).
 | run | client decode | server decode | ratio | cold -> warm TTFT (cached/total tokens) | checks | cancel recovery |
 |---|---|---|---|---|---|---|
 | earlier (Python-launched, idle) | 67.5 | 66.9 | 1.008 | 3476 -> 76 ms (7918/7922) | 2/4, 2/2, 1/1, 3/3 | ok |

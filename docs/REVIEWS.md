@@ -1,6 +1,6 @@
 # Independent reviews (2026-11-28): findings and disposition
 
-Two read-only reviews of the sanitized snapshot were run with Claude Code (cloud-backed, not the local model). **No Codex review has been run**: the Codex CLI is not installed on the host, and a self-contained handoff for the maintainer to submit through the desktop app is in `docs/CODEX-REVIEW-HANDOFF.md`. Every finding was checked against the code before action. Original review texts are kept privately under `data/reviews/`.
+Two read-only reviews of the sanitized snapshot were run with Claude Code (cloud-backed, not the local model). **No Codex or other independent human review has been run.** Every finding was checked against the code before action. Original review texts are not published.
 
 ## Resolved (with regression tests)
 | finding | action | test |

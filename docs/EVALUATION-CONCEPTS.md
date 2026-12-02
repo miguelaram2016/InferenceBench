@@ -13,7 +13,7 @@ Four quantities that the Study study showed are routinely conflated. Report them
 ## Rules
 1. **A single token cap is a confound, not a baseline.** Run at two or more caps; a gain that appears at a tight cap and vanishes at a larger one is a truncation effect. Always report truncation next to accuracy.
 2. **Weight changes and extra passes are separate causes.** Test them in a matched grid (same base variant, same pass count): weights x passes. A control with the original weights at the same pass count is mandatory (here: original Inkling at 4 passes collapsed, so the baseline had to stay at 3).
-3. **Match the base variant.** In the Hermes comparison the production candidate was Unbound Fast while the Study packs were patched from the Regular pack, so weights and variant were confounded. State it or fix it.
+3. **Match the base variant.** In the Hermes comparison the production candidate was Unbound Fast while the evaluated variants were patched from the Regular pack, so weights and variant were confounded. State it or fix it.
 4. **Greedy repeats are not independent trials.** Use sampled trials for variance; paired tests (win/loss counts) for small gaps.
 5. **Missing is not zero.** A metric an endpoint does not expose (cache reuse, reasoning tokens) is recorded as unavailable.
 6. **Intelligence per unit computation** = correct answers per unit of a stated cost (wall seconds, generated tokens, joules if measured), at a stated budget, with variance. Do not average across budgets.

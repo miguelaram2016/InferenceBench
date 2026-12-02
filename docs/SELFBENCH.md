@@ -18,7 +18,7 @@ Bug found by this measurement: stopping the telemetry thread waited out its slee
 Caveats: loopback with a mock is the best case for the client; real servers, TLS (`https`) and long reasoning streams will cost more per event. Windows only so far. A later bug-in-the-benchmark: run 4's Python column is invalid (its client path had moved) and is not used; the Python comparison above is run 2, and `ib-selfbench` now refuses to start without the client file.
 
 ## Optimization round (baselines 52a21d8 and c039892; Windows, 16 threads, nothing else running)
-Method: `ib-selfbench --ab label=exe[|extra args] ...` interleaves the builds with rotated order, same mock, 8-10 reps (`data/selfbench/ab1-3.json`, private). Micro-benchmark: `cargo run --release --example ssemicro`. Transport floor: `examples/netfloor.rs`.
+Method: `ib-selfbench --ab label=exe[|extra args] ...` interleaves the builds with rotated order, same mock, 8-10 reps (raw output not published). Micro-benchmark: `cargo run --release --example ssemicro`. Transport floor: `examples/netfloor.rs`.
 
 Profile first (micro, per SSE event, 100k events): old framing 206 ns / 5 allocs; generic `Value` extraction 1,044 ns / 24 allocs; the old pipeline 1,308 ns / 29 allocs / 2.8 KB. So parsing was ~80% of per-event cost, and tokio sockets themselves cost much more than any of it: receiving 100k events with no parsing at all took ~220-250 ms CPU single-threaded vs ~410-440 ms CPU on the default multi-thread runtime (16 workers).
 

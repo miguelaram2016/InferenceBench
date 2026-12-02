@@ -4,7 +4,7 @@
 
 ## Before the migration (audit at the start of this task)
 
-First-party lines, excluding `target/`, `data/`, `_incoming/`, dependencies, and the Study session's research directories (`toolkits/`, `case-studies/`, ~1,700 Python lines, not part of the product):
+First-party lines, excluding `target/`, `data/`, `_incoming/`, dependencies, and the research directories (`toolkits/`, `case-studies/`, ~1,700 Python lines, not part of the product):
 
 | Language | Lines | Where |
 |---|---|---|
@@ -32,7 +32,7 @@ Execution at benchmark time: the runner was Rust; it launched **`nvidia-smi`** a
 
 Subprocesses at benchmark time now: **none** (except the optional Python for `python_exec`). Elsewhere: `ib-scratch` (launches the inference server you configure; `taskkill`/`kill` to stop it), `ib-selfbench` (spawns the tools it measures). Python needed for the core product: **no**.
 
-First-party Rust after: ~3,150 lines in `src/` (plus 380 lines of tests, excluding the Study session's 332-line `ib-hermes-import.rs`). Lines are long; treat these as indicative.
+First-party Rust after: ~3,150 lines in `src/` (plus 380 lines of tests, excluding the 332-line Hermes importer). Lines are long; treat these as indicative.
 
 ## Dependencies (kept lean)
 tokio, reqwest (+rustls via the default `tls` feature), clap, serde/serde_json, sha2, sysinfo, nvml-wrapper, zip (deflate), regex, half. Evaluated and **not** added: `safetensors` crate (the header is 8 bytes + JSON; we never need tensor math over the network, ~30 lines suffice), `memmap2` (streaming 64 MiB reads/writes keep RSS flat and measured I/O-bound at 25 s per 19.7 GB, so mmap would add risk without a measured gain), `tracing` (the tool is a CLI that writes structured result files; `eprintln` is enough, revisit if a long-running service appears).

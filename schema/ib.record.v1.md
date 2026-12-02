@@ -28,4 +28,4 @@ Implemented in `src/records.rs`; checked by `inferencebench validate`. Version b
 | sampling, context length, token budget | controlled: `max_tokens`, `seed`, `context_window`; imports: in `run.config.args` |
 | raw measurements + scoring method | raw preserved; scoring method documented per source, not yet a structured field |
 
-Redaction: the importer replaces the local account name only. Review `data/` before ever publishing it; it is gitignored.
+Redaction: the importer replaces the local account name only. Review raw run directories before sharing them; use `inferencebench export` for anything that leaves your machine.

@@ -963,6 +963,15 @@ mod pin_tests {
                     .output()
                     .unwrap();
                 String::from_utf8_lossy(&o.stdout).contains(&pid.to_string())
+            } else if let Ok(stat) = std::fs::read_to_string(format!("/proc/{pid}/stat")) {
+                // Linux: a killed orphan can linger as a zombie (state Z) when PID 1 does not reap it (containers, CI);
+                // `kill -0` still succeeds on zombies, so read the state field after the last ')'.
+                !stat
+                    .rsplit(')')
+                    .next()
+                    .unwrap_or("")
+                    .trim_start()
+                    .starts_with('Z')
             } else {
                 Command::new("kill")
                     .args(["-0", &pid.to_string()])
