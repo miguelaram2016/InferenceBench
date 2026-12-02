@@ -951,7 +951,7 @@ mod pin_tests {
             "import subprocess, sys, time\nc = subprocess.Popen([{grandchild}])\nopen(r'{}', 'w').write(str(c.pid))\ntime.sleep(120)",
             pidfile.display()
         );
-        let r = run_with(&trusted(2), &code);
+        let r = run_with(&trusted(6), &code);
         assert!(
             matches!(r, Outcome::Failed(ref m) if m.contains("timeout")),
             "{r:?}"

@@ -2,9 +2,15 @@
 
 **Measure how your LLM inference server actually performs.**
 
+[![CI](https://github.com/miguelaram2016/InferenceBench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/miguelaram2016/InferenceBench/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Status: alpha](https://img.shields.io/badge/status-alpha-orange) ![Hand-validated: Windows x86-64](https://img.shields.io/badge/hand--validated-Windows%20x86--64-informational)
+
+The CI badge reflects the whole workflow across Windows, Linux and macOS with no failures hidden or marked optional; if it is red, something is actually broken. Per-platform detail is in [Compatibility](#compatibility-and-platform-status).
+
 InferenceBench is an open-source, Rust-native command-line toolkit for measuring the speed, responsiveness and task performance of large language model (LLM) inference servers. It sends repeatable workloads to OpenAI-compatible streaming endpoints and saves structured results together with the model, runtime and hardware details needed to interpret them.
 
 [Download the alpha](https://github.com/miguelaram2016/InferenceBench/releases/tag/v0.2.0-alpha) · [Quick start](#quick-start) · [Methodology](docs/METHODOLOGY.md) · [Contribute](#contributing)
+
+> **Early alpha — v0.2.0-alpha, MIT licensed.** Windows x86-64 is the only platform validated by hand (prebuilt binary, live runtime tests). Linux and macOS build and pass the automated tests in CI but have no live runtime validation. Three inference runtimes have undergone live protocol testing on earlier builds. See [compatibility](#compatibility-and-platform-status) before relying on results.
 
 
 
