@@ -1,0 +1,10 @@
+{
+  "runtime": "mock-not-real-inference",
+  "endpoint": "http://127.0.0.1:8765/v1",
+  "model": "mock",
+  "stream_usage": true,
+  "workloads": [
+    {"name":"single", "prompt":"Return exactly OK", "requests":5,"warmup":1,"concurrency":1,"max_tokens":8,"expected_exact":"OK"},
+    {"name":"concurrent", "prompt":"Return exactly OK", "requests":12,"warmup":1,"concurrency":4,"max_tokens":8,"expected_exact":"OK"}
+  ]
+}

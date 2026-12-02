@@ -1,0 +1,43 @@
+{
+  "runtime": "basalt",
+  "runtime_version": "0.5.6 (1e205ae87c)",
+  "runtime_build": "engine 0.5.6, NVFP4, kv fp8",
+  "endpoint": "http://127.0.0.1:18183/v1",
+  "model": "bench",
+  "model_file": "<models>/Inkling-2-Mini-Unbound-Fast-NVFP4-q8.basalt",
+  "hash_model": true,
+  "quantization": "NVFP4 weights, q8 projections",
+  "context_window": 32768,
+  "suite": "ib-smoke/1",
+  "api_key_env": "IB_API_KEY",
+  "launch_args": ["basalt", "serve", "--config", "CONFIG", "--python", "PYTHON", "--api-key-file", "KEYFILE"],
+  "probes": ["/health", "/metrics", "/v1/models"],
+  "cache": {"conversation-cache-mib": 4096, "conversation-cache-slots": 4, "kv": "fp8"},
+  "speculative": {"enabled": true, "note": "engine reports spec=8 in /metrics"},
+  "sampling": {"temperature": 0, "seed": 1, "reasoning_effort": "none"},
+  "native": {"path": "/metrics", "rows_pointer": "/requests", "time_field": "time", "sum_fields": ["drafts_offered", "drafts_accepted", "output_tokens"]},
+  "gpu_sample_ms": 500,
+  "gpu_indices": "0",
+  "timeout_secs": 240,
+  "workloads": [
+    {"name": "interactive", "kind": "chat", "prompt": "Explain why GPU memory bandwidth matters during LLM decoding, in about 120 words.", "requests": 6, "warmup": 1, "concurrency": 1, "max_tokens": 200},
+    {"name": "concurrency-2", "kind": "chat", "prompt": "Explain why GPU memory bandwidth matters during LLM decoding, in about 120 words.", "requests": 6, "warmup": 1, "concurrency": 2, "max_tokens": 200},
+    {"name": "math", "kind": "tasks", "trials": 2, "max_tokens": 400, "tasks": [
+      {"id": "mul", "prompt": "What is 17 times 19? Give only the final number.", "check": {"type": "number", "value": 323}},
+      {"id": "word", "prompt": "A shop sells pens at $3 each. Ana buys 14 pens and pays with a $50 bill. How many dollars of change does she get? Give only the final number.", "check": {"type": "number", "value": 8}}]},
+    {"name": "reasoning", "kind": "tasks", "trials": 2, "max_tokens": 1500, "sampling": {"reasoning_effort": "medium"}, "tasks": [
+      {"id": "word", "prompt": "A shop sells pens at $3 each. Ana buys 14 pens and pays with a $50 bill. How many dollars of change does she get? Give only the final number.", "check": {"type": "number", "value": 8}}]},
+    {"name": "structured", "kind": "tasks", "trials": 2, "max_tokens": 200, "tasks": [
+      {"id": "json", "prompt": "Return a JSON object with keys name (string) and age (number) for a fictional person. Output only JSON.", "check": {"type": "json_keys", "keys": ["name", "age"]}}]},
+    {"name": "coding", "kind": "tasks", "trials": 1, "max_tokens": 600, "tasks": [
+      {"id": "add", "prompt": "Write a Python function add(a, b) that returns a+b. Reply with only a python code block.", "check": {"type": "python_exec", "test": "assert add(2, 3) == 5\nassert add(-1, 1) == 0"}}]},
+    {"name": "tool-call", "kind": "tasks", "trials": 3, "max_tokens": 200,
+     "tools": [{"type": "function", "function": {"name": "read_file", "description": "Read a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}],
+     "tasks": [{"id": "read", "prompt": "Use the tool to read the file notes.txt.", "check": {"type": "tool_call", "name": "read_file", "arg_keys": ["path"]}}]},
+    {"name": "context-scaling", "kind": "context_scale", "context_levels": [1000, 8000, 24000], "max_tokens": 2048},
+    {"name": "cancel", "kind": "chat", "prompt": "Write a very long story about a lighthouse keeper.", "requests": 3, "concurrency": 1, "max_tokens": 400, "cancel_after_ms": 600},
+    {"name": "agent", "kind": "agent", "prompt": "Read notes.txt with the tool, then tell me the secret word it contains.", "requests": 2, "concurrency": 1, "max_tokens": 300, "max_turns": 4,
+     "tools": [{"type": "function", "function": {"name": "read_file", "description": "Read a file", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}],
+     "tool_results": {"read_file": "The secret word is PELICAN."}, "check": {"type": "contains", "value": "PELICAN"}}
+  ]
+}

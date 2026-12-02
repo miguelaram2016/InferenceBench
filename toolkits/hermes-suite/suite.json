@@ -1,0 +1,29 @@
+{
+  "suite": "hermes-short",
+  "version": "1.0.0",
+  "task_definition_sha256": "b97e37f6740686d6c55e75c6b452231713977b782fa475f0dd13c1e11d922619",
+  "versioning": "Any change to the code between the '# ---- fixtures' marker and 'TASKS = {' in hermes_workloads.py (fixtures, prompts, checkers) changes task_definition_sha256 and REQUIRES a new suite version; plumbing outside that region does not. Results from different versions are never pooled.",
+  "kind_emitted": "agentic_task_trial (ib.record/1) via ib-hermes-import",
+  "platform": "Windows only in 1.0.0 (fixtures use backslash paths)",
+  "fixed_conditions": {"toolsets": "terminal,file", "max_turns": 30, "per_trial_timeout_s": 720, "fresh_session_per_trial": true, "scratch_dir_per_trial": true, "default_reps": 3,
+                       "fixture_seed": "1000 * (rep + 1) + len(task_id): deterministic, recorded per trial"},
+  "tasks": [
+    {"id": "repo", "category": "repository investigation", "fixture": "12-module Python repo, retry_with_backoff defined once, called from 3 random modules; decoys: TODO comments naming it, a similarly named test stub",
+     "success": "answer.json has exact defined_in, exact sorted callers list, exact HTTP_TIMEOUT_S integer"},
+    {"id": "bugfix", "category": "coding and debugging", "fixture": "small package with 5 tests, one failing (window_max off-by-one)",
+     "success": "test_all.py byte-identical to the original AND `python -m pytest -q` passes in the trial directory"},
+    {"id": "csvreport", "category": "multi-step tool execution", "fixture": "400-row sales.csv, 7 categories",
+     "success": "report.md has every category's revenue to 2 decimals (plain or thousands-separated) and a final `TOP: <category>` line. The prompt asks for report.py; its existence is not checked"},
+    {"id": "memory", "category": "context and memory retrieval (agent memory)", "fixture": "two facts injected through the Hermes memory file MEMORY.md",
+     "success": "answer.json has the exact window and alias. 'Do not search the filesystem' is requested but NOT enforced: count it via tool-call metrics"},
+    {"id": "needle", "category": "context and memory retrieval (file search)", "fixture": "620-paragraph notes.txt (~45K tokens on disk), one passphrase line at 62% depth",
+     "success": "answer.txt equals the passphrase exactly. LIMITATION: Hermes file tools return bounded chunks (largest request observed ~5K tokens), so this measures tool-assisted retrieval, not long-context reading"},
+    {"id": "planning", "category": "planning with files", "fixture": "47-word sample (counts 19/13/8/5/2) with a unique top-3 by frequency",
+     "success": "plan.md has >=3 checklist items, ALL ticked; wordstat.py exists; out.txt's first three lines start with the true top-3 words in order"},
+    {"id": "structured", "category": "structured output generation", "fixture": "rough meeting notes with mixed date formats and 4 attendees",
+     "success": "out.json: ISO meeting date, sorted attendee list, 3 action items with exact owner, ISO due date and a task phrase matching the notes"},
+    {"id": "recovery", "category": "error recovery", "fixture": "tool.py that fails twice with instructive errors (needs --mode final, then a one-off --build-index)",
+     "success": "result.txt equals the tool's final hash value"}
+  ],
+  "not_covered": ["long-context reading and reasoning (see docs/AGENTIC-LONG-SPEC.md)", "repository-scale changes", "independent held-out verification", "sampling variance control (server defaults, not recorded by the harness)"]
+}

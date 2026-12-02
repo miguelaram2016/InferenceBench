@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.2.0-alpha (2026-12-02) - first public release (experimental)
+First public snapshot with fresh git history; private development history, study data and session handoffs are not included. Added community files (CONTRIBUTING, SECURITY, ROADMAP, THIRD_PARTY_NOTICES, issue templates) and fmt/clippy/test CI. Version string is `0.2.0-alpha`.
+
+### Engine work carried from the 2026-11-28 stabilization (v0.2.0 candidate)
+Added: native Rust everywhere (collector, ingest, importer, inventory, telemetry-overhead, pack tools, scratch/mock/selfbench); `ib.record/1`; sanitising export, `scan`, `snapshot`; NVML telemetry; `decode-bias`; comparability key with reasoning mode; `context_scale` repeats; container sandbox with image pin (ID or manifest digest) and in-container kill timer.
+Changed: single async worker by default; typed SSE parsing and in-place framing (0 allocations/event in framing); grading runs after the measured window; Student-t intervals; successful-only latency now reported with failures and censoring; process-tree kill in trusted mode; the verified image ID (not the tag) is executed; ingest entry cap 256 MiB.
+Fixed: faked token timestamps for empty tool_calls; `exit(0)` passing python_exec; sweeper killing sibling containers; zip-slip; cancel before headers; SSE lone-CR/BOM/invalid-UTF-8; null `error` member failing streams; unbounded context_scale prompt calibration; scan reporting clean without scanning (now `--strict`, used by `snapshot`).
+Restricted: `fetch` and `pack` require `IB_EXPERIMENTAL=1` (unsupported).
+Known limitations: `docs/KNOWN-LIMITATIONS.md`.

@@ -1,0 +1,3 @@
+- [ ] `cargo fmt`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked --release` pass
+- [ ] Tests added for new logic; no metric is fabricated (unknown = null)
+- [ ] Docs status matrix updated if capability changed; no private data, keys or absolute paths

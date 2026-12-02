@@ -1,0 +1,20 @@
+//! InferenceBench library: every first-party module lives here so binaries and tests share one implementation.
+pub mod chunk;
+pub mod collect;
+pub mod config;
+pub mod fetch;
+pub mod gpu;
+pub mod grade;
+pub mod hermes;
+pub mod ingest;
+pub mod pack;
+pub mod provenance;
+pub mod records;
+pub mod report;
+pub mod sandbox;
+pub mod sanitize;
+pub mod sse;
+pub mod stats;
+pub mod tools;
+pub mod transport;
+pub mod workloads;

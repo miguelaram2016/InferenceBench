@@ -1,0 +1,20 @@
+{
+  "runtime":"basalt-or-other-openai-compatible-runtime",
+  "endpoint":"http://127.0.0.1:18080/v1",
+  "model":"REPLACE_WITH_SERVER_MODEL_ID",
+  "runtime_version":"RECORD_EXACT_BUILD",
+  "model_revision":"RECORD_MODEL_HASH_OR_REVISION",
+  "quantization":"RECORD_ACTUAL_FORMAT",
+  "context_window":131072,
+  "notes":"Use an isolated benchmark session; verify context and GPU settings before running. Repeated prompts are not fixed token counts.",
+  "stream_usage":true,
+  "timeout_secs":600,
+  "gpu_sample_ms":1000,
+  "workloads":[
+    {"name":"interactive","prompt":"Explain why GPU memory bandwidth matters during LLM decoding. Use a clear technical explanation.","requests":10,"warmup":2,"concurrency":1,"max_tokens":256},
+    {"name":"concurrency-4","prompt":"Explain why GPU memory bandwidth matters during LLM decoding. Use a clear technical explanation.","requests":20,"warmup":2,"concurrency":4,"max_tokens":256},
+    {"name":"repeated-prefix","prompt":"The following is a synthetic benchmark passage about inference engineering. GPUs execute parallel mathematical operations; memory bandwidth affects data transfer. ","repeat_prompt":1000,"requests":5,"warmup":1,"concurrency":1,"max_tokens":128},
+    {"name":"quality-math","prompt":"What is 17 times 19? Return only the integer, no punctuation or explanation.","requests":3,"concurrency":1,"max_tokens":64,"expected_exact":"323"},
+    {"name":"quality-format","prompt":"Return exactly the text ALPHA-42 and nothing else.","requests":3,"concurrency":1,"max_tokens":64,"expected_exact":"ALPHA-42"}
+  ]
+}

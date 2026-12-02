@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+  test:
+    name: test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    # Windows x86-64 is the only platform the maintainer has run natively. Linux/macOS results are
+    # informational until green; failures there are visible in the run, not hidden (see README).
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows-x86_64, experimental: false }
+          - { os: ubuntu-latest, name: linux-x86_64, experimental: true }
+          - { os: macos-14, name: macos-arm64, experimental: true }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked --release --bins
+      - run: cargo test --locked --release # unit + end-to-end tests against the Rust mock server
+      - name: Validate seed records
+        shell: bash
+        run: ./target/release/inferencebench validate data-seed/*.jsonl
+  no-tls:
+    name: pure-Rust build (no TLS)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked --release --no-default-features --bins

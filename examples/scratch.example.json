@@ -1,0 +1,16 @@
+{
+  "llama": {
+    "port": 18184,
+    "argv": ["llama-server", "-m", "MODEL.gguf", "--host", "127.0.0.1", "--port", "{port}", "--alias", "bench", "--device", "CUDA1", "-c", "{ctx}", "-np", "1", "-ngl", "99", "-fa", "on", "--jinja", "--reasoning", "off", "--api-key-file", "{key_file}", "--metrics"]
+  },
+  "basalt": {
+    "port": 18183,
+    "cwd": "BASALT_RUNTIME_ROOT",
+    "argv": ["BASALT_RUNTIME_ROOT/bin/basalt.exe", "serve", "--config", "{config_file}", "--python", "BASALT_RUNTIME_ROOT/.venv/Scripts/python.exe", "--api-key-file", "{key_file}"],
+    "config_template": {"version": 2, "server": {"port": "{port}", "host": "127.0.0.1"}, "models": [{"model": "PACK.basalt", "kv": "fp8", "max-context": "{ctx}", "alias": "bench", "vision": "dynamic", "gpu": "0"}], "engine": {"conversation-cache-mib": 4096, "conversation-cache-slots": 4}}
+  },
+  "tqserve": {
+    "port": 18185,
+    "argv": ["tqserve", "--model", "MODEL.gguf", "-md", "DRAFT.gguf", "--draft-vocab", "VOCAB.txt", "--host", "127.0.0.1", "--port", "{port}", "--name", "bench", "--context", "{ctx}", "--np", "1", "--max-tokens", "4096", "--reasoning", "off", "--kv", "q8", "--api-key-file", "{key_file}", "-fitl", "off", "--prompt-cache", "on"]
+  }
+}

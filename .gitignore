@@ -1,0 +1,9 @@
+/target/
+/results*/
+/mock-results*/
+__pycache__/
+*.pyc
+.env
+/data/
+/_incoming/
+/target-*/
