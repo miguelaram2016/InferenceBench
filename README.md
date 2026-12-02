@@ -1,109 +1,200 @@
 # InferenceBench
 
-**A Rust-native, runtime-agnostic benchmark for LLM inference servers.** Point it at any OpenAI-compatible streaming endpoint; it measures TTFT, decode rate, cache reuse and graded-task accuracy, records hardware and model provenance, and refuses to compare runs that aren't comparable.
+**Measure how your LLM inference server actually performs.**
 
-> **v0.2.0-alpha: experimental.** It works and is tested against a synthetic server and was protocol-validated live on three runtimes on one Windows machine. Linux/macOS are untested. Read [What is tested](#what-is-tested-and-what-is-not) before trusting any number. Contributions very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the open issues.
+InferenceBench is an open-source, Rust-native command-line toolkit for measuring the speed, responsiveness and task performance of large language model (LLM) inference servers. It sends repeatable workloads to OpenAI-compatible streaming endpoints and saves structured results together with the model, runtime and hardware details needed to interpret them.
 
-The CLI never starts, stops, installs or reconfigures inference servers.
+[Download the alpha](https://github.com/miguelaram2016/InferenceBench/releases/tag/v0.2.0-alpha) · [Quick start](#quick-start) · [Methodology](docs/METHODOLOGY.md) · [Contribute](#contributing)
 
-## Quick start
+> **Early alpha — v0.2.0-alpha, MIT licensed.** Windows x86-64 is the validated platform. Linux CI has a known failure; macOS validation is incomplete. Three inference runtimes have undergone live protocol testing on earlier builds. See [compatibility](#compatibility-and-platform-status) before relying on results.
 
-Download `inferencebench-0.2.0-alpha-windows-x86_64.zip` from the [release](https://github.com/miguelaram2016/InferenceBench/releases/tag/v0.2.0-alpha), check it against `SHA256SUMS.txt` (`Get-FileHash`), or build from source (any OS, Rust stable, no Python needed):
+## Why InferenceBench?
 
-```sh
-cargo build --release --bins
-cargo test --release                              # unit + end-to-end tests against the mock server
+A single tokens-per-second number rarely tells the whole story. A model can generate quickly but take seconds to start answering; a warm prompt cache can make a result look much faster than a cold run; and different workloads, reasoning modes or sampling settings can make results misleading.
 
-# 1. try it with no model: the synthetic server prints "LISTENING <port>"
-./target/release/ib-mock --tokens 128 --interval-us 2000
-# 2. cfg.json (replace <port>)
-# {"runtime":"mock","endpoint":"http://127.0.0.1:<port>/v1","model":"mock","timeout_secs":30,
-#  "workloads":[{"name":"chat","prompt":"hi","requests":32,"warmup":2,"concurrency":4,"max_tokens":128}]}
-./target/release/inferencebench run --config cfg.json --out out1     # output dir must be new
-./target/release/inferencebench validate out1/records.jsonl
-./target/release/inferencebench report out1
-```
-Real server: set `endpoint`/`model`, export the key as `IB_API_KEY` (never put keys in configs), declare `reasoning_mode`. Examples: `examples/`. Per-runtime reproduce commands: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Run against an isolated server, not a busy production one.
+Use InferenceBench to:
 
-## Architecture
+- Evaluate changes to model, quantization, runtime or hardware under controlled workloads.
+- Measure responsiveness, generation speed, concurrency and the effect of context length and prompt caching.
+- Run repeatable graded tasks and scripted tool-use episodes alongside performance tests.
+- Save, inspect and share structured benchmark records with provenance and explicit measurement caveats.
+
+It is a benchmark **client**, not an inference engine, model downloader or server manager for the normal benchmark workflow. Run it against an isolated endpoint you control. The core runner does not install or reconfigure your inference server.
+
+## How it works
 
 ```mermaid
 flowchart LR
-  CFG[config JSON] --> RUN[run: workloads]
-  RUN -->|streaming HTTP/SSE| SRV[(OpenAI-compatible server\nllama.cpp / Basalt / tqserve / any)]
-  SRV --> SSE[sse + chunk parser]
-  SSE --> TR[transport: per-request row]
-  SRV -. optional native probes /metrics .-> PRB[provenance + probes]
-  GPU[NVML telemetry thread] --> REC
-  TR --> GR[graders: math / json / code / tool-call]
-  TR --> ST[stats: percentiles, Student-t]
-  GR --> REC[(ib.record/1 JSONL)]
-  ST --> REC
-  PRB --> REC
-  REC --> VAL[validate]
-  REC --> REP[report / compare keys]
-  REC --> EXP[export: allowlist + leak scan]
-  EXP --> PUB[sanitized dataset]
-  MOCK[ib-mock synthetic server] -. tests .-> SRV
+    A[Benchmark configuration] --> B[InferenceBench runner]
+    B <-->|Streaming HTTP| C[LLM server or mock]
+    B --> D[Metrics and provenance]
+    D --> E[JSONL records and summaries]
+    E --> F[Validate and report]
+    E --> G[Sanitized export]
 ```
-Binaries: `inferencebench` (run, validate, report, export, scan, snapshot, import, ingest, collect, decode-bias, ...), `ib-mock` (synthetic server for tests), `ib-scratch` (launches isolated local servers from your own recipe file), `ib-selfbench` (measures the client's own overhead). Module map and status matrix: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Metric definitions: [docs/METHODOLOGY.md](docs/METHODOLOGY.md). Record schema: [schema/ib.record.v1.md](schema/ib.record.v1.md).
 
-## Supported inference engines
-
-| Engine | Status | Evidence |
-|---|---|---|
-| llama.cpp `llama-server` | **validated live** (b12600, one machine) | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
-| Basalt 0.5.6 | **validated live** (one machine) | same |
-| tqserve (51dab42) | **validated live** (one machine) | same |
-| Synthetic `ib-mock` | **tested in CI** | `tests/e2e.rs` |
-| vLLM, SGLang, hosted OpenAI-compatible APIs | **untested**; same protocol, never run | open issues |
-
-## What is tested, and what is not
-
-| Capability | Status |
+| Metric | What it tells you |
 |---|---|
-| 112 unit + 16 end-to-end + 8 pack-parity tests, clippy `-D warnings`, rustfmt | **passing** on Windows x86-64 for this exact tree (commands in [Reproduce](#reproduce-these-numbers)) |
-| Streaming runner, SSE edge cases (CR/CRLF/BOM/invalid UTF-8, byte-at-a-time), cancellation + recovery, error paths | **tested** against `ib-mock`; protocol handling live-validated on 3 runtimes (pre-dates later optimisations) |
-| Sanitising `export`, strict `scan`, `snapshot` | **tested** with synthetic secrets; a clean scan is data minimisation, not proof |
-| `python_exec` grader | **disabled by default**; container mode unit-tested (22/22 real-Docker tests on the maintainer's Windows box); `trusted` mode has no isolation |
-| NVML GPU telemetry | **validated** on NVIDIA/Windows only; AMD/Apple: unavailable |
-| `fetch`, `pack` | **experimental**, off unless `IB_EXPERIMENTAL=1`, unsupported |
-| Linux, macOS | **never run natively by the maintainer.** CI jobs exist and are informational |
-| Hermes agentic suite (`toolkits/hermes-suite`) | **experimental**; exercised on private data only |
-| `compare`, Prometheus parser, AMD/Apple telemetry, vLLM/SGLang | **planned** |
+| Time to first token / visible content | How quickly generation begins and the answer appears |
+| Decode rate and request throughput | Generation speed and output rate over the whole request |
+| Aggregate throughput and latency percentiles | How the server behaves under concurrent load |
+| Context and cache reuse | How prompt size and cache state affect responsiveness |
+| Graded tasks | Whether selected model outputs satisfy explicit checks |
+| GPU/RAM telemetry | Resource usage on the client host; NVIDIA GPU telemetry where available |
 
-## Verified results
+Metrics are labeled by source. Client estimates and server-reported timings are kept distinct; unavailable measurements stay unavailable rather than becoming zero. Reports warn about differences in selected comparability fields. Automated paired statistical comparisons are not yet implemented. See the [measurement methodology](docs/METHODOLOGY.md).
 
-**1. Automated tests (this tree, Windows x86-64, `cargo test --locked --release`):** 112 unit, 16 end-to-end, 8 pack-parity; 0 failures. `cargo clippy --locked --all-targets -- -D warnings` clean.
+## Quick start
 
-**2. Smoke run against the synthetic server** (release binary, run 2026-12-02): 32/32 requests ok, 0 cancelled, 0 truncated, `validate` -> "all records valid". `ib-mock` emits fixed-cadence tokens, so this verifies the pipeline and the client's accounting, **not** any inference speed.
+Try the complete benchmark pipeline with a synthetic server — no model, API key or GPU required. The commands below target the currently validated platform, Windows x86-64, using PowerShell.
 
-**3. Live protocol validation** (maintainer's machine, 2026-11-28, isolated scratch servers, earlier build `aaccfc7` and before; **raw records are not published**, so these are reported, not independently reproducible):
+### 1. Get InferenceBench
 
-| Runtime / model / GPU | client decode tok/s (n=6) | server-reported | client/server | cold -> warm TTFT at largest tested prompt |
-|---|---|---|---|---|
-| llama.cpp b12600 / Qwen3.5-9B Q4_K_M / RTX 3060 Ti | 67.5 | 66.9 | 1.008 | 3476 -> 76 ms |
-| Basalt 0.5.6 / Inkling-2-Mini NVFP4 / RTX 5090 | 332.4 | 328.8 | 1.011 | 1513 -> 148 ms |
-| tqserve 51dab42 / Qwen3.8-27B Q4 + draft / RTX 5090 | 193.4 | 193.4 | 1.000 | 7126 -> 39 ms |
+**Option A — prebuilt Windows release**
 
-These validate that the tool's client numbers agree with each server's own timings. **They are not a ranking**: different models, quantizations, GPUs and context sizes. llama.cpp's warm/cold prompt was ~7.9K tokens, the others ~24K. Decode-rate estimates are biased 6-15% high on Basalt below 128 output tokens ([docs/METHODOLOGY.md](docs/METHODOLOGY.md)).
+Download and extract the Windows ZIP from the [v0.2.0-alpha release](https://github.com/miguelaram2016/InferenceBench/releases/tag/v0.2.0-alpha). Compare the following checksum with the accompanying `SHA256SUMS.txt` before running the executables:
 
-### Reproduce these numbers
-```sh
-cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --release
+```powershell
+Get-FileHash .\inferencebench-0.2.0-alpha-windows-x86_64.zip -Algorithm SHA256
 ```
 
-## Known limitations
-Full list: [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md). Headlines:
-- Windows x86-64 only has been run natively. Linux/macOS unverified.
-- Live runtime numbers pre-date the SSE/worker optimisations and have not been re-run.
-- Confidence intervals are descriptive (requests on one server are not independent).
-- `python_exec` `trusted` mode runs generated code with no sandbox.
-- Only the OpenAI-compatible streaming protocol exists; no per-engine adapters.
-- Not independently audited. AI-assisted review only ([docs/REVIEWS.md](docs/REVIEWS.md)). History in this repo is fresh; earlier private development history is not published.
+The executables are unsigned. Use the extracted executable paths in place of `.\target\release\` in the steps below. Obtain the [quick-start configuration](examples/quickstart-mock.json) from this repository and save it as `examples/quickstart-mock.json` relative to your working directory (create the folder if needed).
 
-## Project docs
-[CONTRIBUTING](CONTRIBUTING.md) · [ROADMAP](ROADMAP.md) · [SECURITY](SECURITY.md) · [CHANGELOG](CHANGELOG.md) · [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)
+**Option B — build from source**
+
+Install [Rust stable](https://rustup.rs/) and Git. The default TLS build also requires the platform's C build toolchain.
+
+```powershell
+git clone https://github.com/miguelaram2016/InferenceBench.git
+cd InferenceBench
+cargo build --locked --release --bins
+```
+
+The core build and mock demo do not require Python. For HTTP-only testing, a no-TLS build is available with `cargo build --locked --release --bins --no-default-features`.
+
+### 2. Start the synthetic server
+
+In terminal 1, from the repository or extracted working directory:
+
+```powershell
+.\target\release\ib-mock.exe --port 18765 --tokens 128 --interval-us 2000
+```
+
+Wait for `LISTENING 18765`. Keep this terminal open. If the port is occupied, change both the port argument and the endpoint in the example configuration.
+
+### 3. Run, validate and report
+
+In terminal 2, from the same directory:
+
+```powershell
+.\target\release\inferencebench.exe run --config examples/quickstart-mock.json --out demo-run
+.\target\release\inferencebench.exe validate demo-run/records.jsonl
+.\target\release\inferencebench.exe report demo-run
+```
+
+Use a new output directory for each run. When finished, stop the mock server in terminal 1 with Ctrl+C.
+
+The alpha release's recorded synthetic smoke test completed **32/32 measured requests**, with no cancellations or truncations, and its records passed validation. The example above exercises the same pipeline; it is not a real-model performance test. Timing values vary by machine.
+
+| Output | Contents |
+|---|---|
+| `records.jsonl` | Standardized benchmark records |
+| `requests.jsonl` | Individual request measurements |
+| `summary.json` | Workload summaries and metric sources |
+| `provenance.json` | Recorded environment and configuration details |
+
+The `report` command displays workload success counts, latency and throughput in the terminal.
+
+### 4. Benchmark a real inference server
+
+Start your own isolated OpenAI-compatible streaming server. Copy an appropriate config from [examples/](examples/), set the endpoint and model, and declare the reasoning mode. Supply authentication through the configured environment variable (typically `IB_API_KEY`); do not save secrets in configuration files.
+
+Run the same `run`, `validate` and `report` commands with your config and a fresh output directory. See [runtime compatibility and reproduction instructions](docs/COMPATIBILITY.md) for engine-specific setup and [architecture](docs/ARCHITECTURE.md) for available workloads and CLI tools.
+
+## Compatibility and platform status
+
+| Inference engine | Validation |
+|---|---|
+| Synthetic `ib-mock` | Automated tests and Windows smoke run |
+| llama.cpp (`llama-server`) | Live protocol tested on one Windows machine |
+| Basalt | Live protocol tested on one Windows machine |
+| tqserve | Live protocol tested on one Windows machine |
+| vLLM / SGLang | Not validated; contributions welcome |
+| Hosted OpenAI-compatible APIs | Not validated; contributions welcome |
+
+Live tests were performed on November 28, 2026, before subsequent optimizations; they do not establish final-release performance or universal compatibility. There are no separate per-engine adapters.
+
+| Platform | Alpha release status |
+|---|---|
+| Windows x86-64 | Native tests passed; prebuilt release available |
+| Linux | CI has a known process-tree timeout test failure ([#1](https://github.com/miguelaram2016/InferenceBench/issues/1)); full validation pending |
+| macOS | CI did not complete ([#2](https://github.com/miguelaram2016/InferenceBench/issues/2)); validation pending |
+
+See [GitHub Actions](https://github.com/miguelaram2016/InferenceBench/actions) for current CI status.
+
+## Validation evidence
+
+The alpha release reports:
+
+- 112 unit, 16 end-to-end and 8 pack-parity tests passing on Windows (136 total).
+- Rust formatting and Clippy checks passing.
+- A 32-request synthetic benchmark with valid records.
+
+Earlier live tests compared InferenceBench's decode estimate with the server's own reported rate. These are maintainer-reported observations, not independently reproducible results:
+
+| Runtime | Client estimate (tok/s) | Server reported (tok/s) |
+|---|---:|---:|
+| llama.cpp | 67.5 | 66.9 |
+| Basalt | 332.4 | 328.8 |
+| tqserve | 193.4 | 193.4 |
+
+Each row represents six requests on a different model/runtime/hardware combination. **Do not use these rows as a speed ranking.** Raw records are not public, the runs predate the final alpha optimizations, and short-output decode estimates have known bias. Full hardware, model, context and measurement details are in [COMPATIBILITY.md](docs/COMPATIBILITY.md) and [METHODOLOGY.md](docs/METHODOLOGY.md).
+
+To run automated checks yourself:
+
+```powershell
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked --release
+```
+
+These commands reproduce the software checks, not the historical live benchmark numbers.
+
+## Scope and limitations
+
+- The `compare` command, paired statistical analysis and HTML reports are planned.
+- NVIDIA GPU telemetry has been validated on Windows only; AMD and Apple telemetry are not implemented.
+- Confidence intervals are descriptive; requests from the same server are not independent trials.
+- The optional `python_exec` grader is disabled by default; its trusted mode executes code without isolation. Only use trusted code in that mode.
+- `fetch` and `pack` are experimental, gated features; not part of the supported benchmark workflow.
+- The Hermes-specific agentic suite is experimental and was tested on private data only. The core scripted workloads are separate from real-agent productivity benchmarks.
+- The project has not been independently audited; export and scanning reduce disclosure risk but are not a guarantee. Manually review exported records before sharing.
+
+See [known limitations](docs/KNOWN-LIMITATIONS.md) and [security policy](SECURITY.md).
+
+## Contributing
+
+InferenceBench is intentionally public at an early stage. Testing on hardware and runtimes the maintainer cannot cover is particularly valuable.
+
+- [Validate Linux](https://github.com/miguelaram2016/InferenceBench/issues/1) or [macOS](https://github.com/miguelaram2016/InferenceBench/issues/2).
+- Help validate [vLLM](https://github.com/miguelaram2016/InferenceBench/issues/3), [SGLang](https://github.com/miguelaram2016/InferenceBench/issues/4) or [hosted endpoints](https://github.com/miguelaram2016/InferenceBench/issues/5).
+- Browse [good first issues](https://github.com/miguelaram2016/InferenceBench/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or start a [discussion](https://github.com/miguelaram2016/InferenceBench/discussions).
+
+Feedback about measurement accuracy, reproducibility and documentation is as welcome as code. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting results or a pull request.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Components, binaries and capability status |
+| [Methodology](docs/METHODOLOGY.md) | Definitions, metric sources and estimator caveats |
+| [Compatibility](docs/COMPATIBILITY.md) | Runtime validation and reproduction commands |
+| [Record schema](schema/ib.record.v1.md) | Structured benchmark record format |
+| [Known limitations](docs/KNOWN-LIMITATIONS.md) | Experimental features, risks and review findings |
+| [Roadmap](ROADMAP.md) | Planned improvements |
+| [Changelog](CHANGELOG.md) | Release changes |
+| [Security](SECURITY.md) | Security policy |
 
 ## License
-MIT ([LICENSE](LICENSE)); dependency and attribution notes in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+[MIT](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and attribution details.
