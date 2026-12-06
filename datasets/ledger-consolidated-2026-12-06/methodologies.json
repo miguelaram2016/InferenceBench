@@ -1,0 +1,690 @@
+{
+  "inkblot-code-humaneval-b2048": {
+    "comparable_with": [
+      "inkblot-code-humaneval-b2048"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-code-humaneval-b2048"
+  },
+  "inkblot-graded-math-b2048": {
+    "comparable_with": [
+      "inkblot-graded-math-b2048"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-graded-math-b2048"
+  },
+  "inkblot-hard-math-b2048-deepscaler": {
+    "comparable_with": [
+      "inkblot-hard-math-b2048-deepscaler"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — <secret>"
+  },
+  "inkblot-hard-math-b2048-olympiad": {
+    "comparable_with": [
+      "inkblot-hard-math-b2048-olympiad"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — <secret>"
+  },
+  "inkblot-hard-math-b6144-deepscaler": {
+    "comparable_with": [
+      "inkblot-hard-math-b6144-deepscaler"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — <secret>"
+  },
+  "inkblot-hard-math-b6144-olympiad": {
+    "comparable_with": [
+      "inkblot-hard-math-b6144-olympiad"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — <secret>"
+  },
+  "inkblot-hermes-e2e-hermes-short-1.0.0": {
+    "comparable_with": [
+      "inkblot-hermes-e2e-hermes-short-1.0.0"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-hermes-e2e-hermes-short-1.0.0"
+  },
+  "inkblot-quality-20task": {
+    "comparable_with": [
+      "inkblot-quality-20task"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-quality-20task"
+  },
+  "inkblot-sampled-math-p4-samp1": {
+    "comparable_with": [
+      "inkblot-sampled-math-p4-samp1"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-sampled-math-p4-samp1"
+  },
+  "inkblot-two-pass-quality": {
+    "comparable_with": [
+      "inkblot-two-pass-quality"
+    ],
+    "description": "Inkblot programmatic quality suites (two-pass and instant packs) with the project grader.",
+    "not_comparable_with_reason": "Task caps differ between runs (2048 vs 6144 tokens) and the two-pass pack was deleted after the run, so only accuracy rows are publishable.",
+    "title": "Inkblot agentic quality runs — inkblot-two-pass-quality"
+  },
+  "inkling-ctx-2026-11-27-basalt-ctxscale": {
+    "comparable_with": [
+      "inkling-ctx-2026-11-27-basalt-ctxscale"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — <secret>"
+  },
+  "inkling-ctx-2026-11-27-basalt-depth": {
+    "comparable_with": [
+      "inkling-ctx-2026-11-27-basalt-depth"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — <secret>"
+  },
+  "inkling-ctx-2026-11-27-basalt-shortprompt": {
+    "comparable_with": [
+      "inkling-ctx-2026-11-27-basalt-shortprompt"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — <secret>"
+  },
+  "inkling-prep-2026-11-22-acceptance": {
+    "comparable_with": [
+      "inkling-prep-2026-11-22-acceptance"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — <secret>"
+  },
+  "inkling-prep-2026-11-22-basalt": {
+    "comparable_with": [
+      "inkling-prep-2026-11-22-basalt"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — inkling-prep-2026-11-22-basalt"
+  },
+  "inkling-prep-2026-11-22-llamacpp": {
+    "comparable_with": [
+      "inkling-prep-2026-11-22-llamacpp"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — <secret>"
+  },
+  "inkling-prep-2026-11-22-quality": {
+    "comparable_with": [
+      "inkling-prep-2026-11-22-quality"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — inkling-prep-2026-11-22-quality"
+  },
+  "inkling-prep-2026-11-22-startup": {
+    "comparable_with": [
+      "inkling-prep-2026-11-22-startup"
+    ],
+    "description": "Basalt / llama.cpp runs over the Inkling packs with the project harness, one row per model+context.",
+    "not_comparable_with_reason": "Different engine builds and context profiles change both prefill policy and VRAM accounting; the three 'Inkling Unbound' decode sets come from different runs and are kept apart.",
+    "title": "Inkling context-resolution and quality runs — inkling-prep-2026-11-22-startup"
+  },
+  "kvcachebench-isolation-8k-1rep": {
+    "comparable_with": [
+      "kvcachebench-isolation-8k-1rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-isolation-8k-1rep"
+  },
+  "kvcachebench-logit-parity": {
+    "comparable_with": [
+      "kvcachebench-logit-parity"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-logit-parity"
+  },
+  "kvcachebench-phase2-8k-1rep": {
+    "comparable_with": [
+      "kvcachebench-phase2-8k-1rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-phase2-8k-1rep"
+  },
+  "kvcachebench-phase3b-3060ti-3rep": {
+    "comparable_with": [
+      "kvcachebench-phase3b-3060ti-3rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — <secret>"
+  },
+  "kvcachebench-phase3b-5090-3rep": {
+    "comparable_with": [
+      "kvcachebench-phase3b-5090-3rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-phase3b-5090-3rep"
+  },
+  "kvcachebench-phase3e-e1e2-3060ti-2rep": {
+    "comparable_with": [
+      "kvcachebench-phase3e-e1e2-3060ti-2rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — <secret>"
+  },
+  "kvcachebench-phase3e-focused-3060ti-1rep": {
+    "comparable_with": [
+      "kvcachebench-phase3e-focused-3060ti-1rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — <secret>"
+  },
+  "kvcachebench-phase3e-resident-sweep-3060ti-2rep": {
+    "comparable_with": [
+      "kvcachebench-phase3e-resident-sweep-3060ti-2rep"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — <secret>"
+  },
+  "kvcachebench-retrieval-qwen35": {
+    "comparable_with": [
+      "kvcachebench-retrieval-qwen35"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-retrieval-qwen35"
+  },
+  "kvcachebench-storage-uncached-qd": {
+    "comparable_with": [
+      "kvcachebench-storage-uncached-qd"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-storage-uncached-qd"
+  },
+  "kvcachebench-teacher-forced-parity": {
+    "comparable_with": [
+      "kvcachebench-teacher-forced-parity"
+    ],
+    "description": "Raw KVCacheBench result JSON/logs on this machine, one workload per entry.",
+    "not_comparable_with_reason": "Storage/IO arms were measured with different queue-depth harnesses and one early sweep was partially written; KV-allocation rows are load-only and carry no throughput.",
+    "title": "KVCacheBench: KV-cache allocation, retrieval and storage probes — kvcachebench-teacher-forced-parity"
+  },
+  "other-audio-barge-aec-v1": {
+    "comparable_with": [
+      "other-audio-barge-aec-v1"
+    ],
+    "description": "Barge-in detection with the audiod synthetic echo path (exp-decay IR, 50 ms delay, tanh clipping) across echo gains and gate settings, plus genuine-speech duck/barge trials.",
+    "not_comparable_with_reason": "Synthetic echo path is optimistic versus real rooms and speakers; real-mic validation is the arbiter.",
+    "title": "Barge-in and AEC behaviour, synthetic echo path"
+  },
+  "other-audio-desktop-voice-v1": {
+    "comparable_with": [
+      "other-audio-desktop-voice-v1"
+    ],
+    "description": "Desktop voice session: Kokoro TTS stand-in user streamed in real time, live Hermes gateway, speech-end-to-answer-audio latency and per-component breakdown.",
+    "not_comparable_with_reason": "Proxy user and mock model; cloud gateway first-token time is not controlled. Not a measurement of a production model.",
+    "title": "Hermes Desktop voice turn latency with a mock model and TTS stand-in user"
+  },
+  "other-audio-engine-loop-eot-v1": {
+    "comparable_with": [
+      "other-audio-engine-loop-eot-v1"
+    ],
+    "description": "Engine loop with simulated trailing silence (200/300/400 ms) feeding Smart Turn or Jev-Tiny once per turn plus a timeout fallback; premature and missed-end rates.",
+    "not_comparable_with_reason": "Synthetic turn simulator with fixed hang durations; not a real-conversation benchmark.",
+    "title": "audiod engine-loop end-of-turn decision, 120 synthetic turns per arm"
+  },
+  "other-audio-hf-memcap-v1": {
+    "comparable_with": [
+      "other-audio-hf-memcap-v1"
+    ],
+    "description": "HF (PyTorch) streaming VAD+turn worker with set_per_process_memory_fraction(0.35), 979 steps, per-step latency, allocated/reserved memory and the latency-by-stage breakdown.",
+    "not_comparable_with_reason": "Memory cap changes the runtime configuration; comparable only with other memcap runs.",
+    "title": "Jev-Tiny HF streaming under a 0.35 memory fraction cap, 979 steps"
+  },
+  "other-audio-jev-speech-quality-v1": {
+    "comparable_with": [
+      "other-audio-jev-speech-quality-v1"
+    ],
+    "description": "The qwen-audio-3.1-jev-tiny official scoring artifact: mapped speech-quality score for one clip.",
+    "not_comparable_with_reason": "Self-reported score from the model's own scoring path, n=1.",
+    "title": "Jev-Tiny official speech-quality self-score"
+  },
+  "other-audio-live-sim-v1": {
+    "comparable_with": [
+      "other-audio-live-sim-v1"
+    ],
+    "description": "Automated protocol test of a full audiod session: session create, turn decision, STT, delegation, first commentary, first audio.",
+    "not_comparable_with_reason": "Protocol test only, no AEC and no real microphone; timing is not a user-latency measurement.",
+    "title": "audiod live session protocol test (stand-in voices, no AEC)"
+  },
+  "other-audio-stt-gpu-v1": {
+    "comparable_with": [
+      "other-audio-stt-gpu-v1"
+    ],
+    "description": "faster-whisper small and large-v3-turbo on the RTX 3060 Ti: load time, per-clip latency and VRAM added.",
+    "not_comparable_with_reason": "STT is a component of the voice pipeline, not a Hermes profile; no profile mapping.",
+    "title": "faster-whisper STT on GPU (RTX 3060 Ti), int8 and float16"
+  },
+  "other-audio-turn-detection-harness-v1": {
+    "comparable_with": [
+      "other-audio-turn-detection-harness-v1"
+    ],
+    "description": "Scoring with the harness's own per-language threshold sweep over the official Smart Turn v3.2 evaluation subset; Jev-Tiny (3060 Ti) and Smart Turn v3.2 int8 CPU ONNX arms.",
+    "not_comparable_with_reason": "The harness's threshold rule is not reproducible from the raw rows alone, so these scores are not comparable with the threshold-0.5 recomputation methodology.",
+    "title": "End-of-turn detection on the official Smart Turn v3.2 test subset (658 clips)"
+  },
+  "other-audio-turn-detection-independent-v1": {
+    "comparable_with": [
+      "other-audio-turn-detection-independent-v1"
+    ],
+    "description": "Independent EN/ES clip set synthesised with TTS plus scripted edge categories, scored with the same harness as the official subset.",
+    "not_comparable_with_reason": "TTS-derived corpus; not comparable with the official recorded subset.",
+    "title": "End-of-turn detection on the independent 680-clip EN/ES set (TTS-derived)"
+  },
+  "other-audio-turn-detection-raw-threshold-v1": {
+    "comparable_with": [
+      "other-audio-turn-detection-raw-threshold-v1"
+    ],
+    "description": "Raw per-clip probability rows re-scored with one fixed threshold (p>=0.5), the same rule for all four arms.",
+    "not_comparable_with_reason": "A fixed 0.5 threshold is not the harness's per-language rule: the counts are much lower and must not be compared with the harness-scored methodology.",
+    "title": "End-of-turn detection recomputed from raw rows at a fixed p>=0.5 threshold"
+  },
+  "other-audio-vad-streaming-v1": {
+    "comparable_with": [
+      "other-audio-vad-streaming-v1"
+    ],
+    "description": "Jev-Tiny streaming VAD against Silero ONNX VAD over clean and SNR-0/SNR-10 scenes, frame-level accuracy/precision/recall and per-step latency.",
+    "not_comparable_with_reason": "Arms differ in hardware (5090, 3060 Ti, CPU FP32) and in scene count (6244 vs 2109 vs 497 frames); only same-corpus arms may be compared.",
+    "title": "Streaming VAD on the 36-scene EN/ES corpus, 160 ms bins"
+  },
+  "other-audio-vllm-native-turn-v1": {
+    "comparable_with": [
+      "other-audio-vllm-native-turn-v1"
+    ],
+    "description": "Jev-Tiny served by vLLM on WSL2 over the RTX 3060 Ti: first-call cost, per-call latency by sequence shape, streaming step latency and the effect of fixed 8 s padding on latency and accuracy.",
+    "not_comparable_with_reason": "Different engine (vLLM native) and platform (WSL2) from the HF/Windows arms; the two are not interchangeable.",
+    "title": "Jev-Tiny turn detection on vLLM native (WSL2, RTX 3060 Ti)"
+  },
+  "other-bonsai-inherited-v1": {
+    "comparable_with": [
+      "other-bonsai-inherited-v1"
+    ],
+    "description": "Numbers quoted verbatim from the bonsai-eval skill reference and the server logs' existence; the raw benchmark artifacts for the Bonsai track are not on this machine in a parsed form, so nothing is recomputed here.",
+    "not_comparable_with_reason": "Inherited prose: not independently re-measured, and the Bonsai logs on this machine are server logs, not benchmark outputs.",
+    "title": "PrismML Ternary Bonsai 2.5 27B evaluation, inherited prose (no local raw artifacts)"
+  },
+  "other-bonsai-peerhost-5070-v1": {
+    "comparable_with": [
+      "other-bonsai-peerhost-5070-v1"
+    ],
+    "description": "Device table for the same PrismML build on the peer host (RTX 5070 12 GB): load time, idle/peak VRAM, prefill and decode tok/s at 16K/32K/64K/128K, MTP acceptance.",
+    "not_comparable_with_reason": "Measured on the peer host, not on the local machine: different GPU, 12 GB vs 8 GB card; the numbers are reported here, not re-measured, and are not comparable with the 3060 Ti rows.",
+    "title": "PrismML Ternary-Bonsai-2.5-27B on the peer host RTX 5070 12 GB (reported, not re-measured here)"
+  },
+  "other-bonsai-prismml-decode-v1": {
+    "comparable_with": [
+      "other-bonsai-prismml-decode-v1"
+    ],
+    "description": "Single-request llama.cpp runs of the PrismML Ternary-Bonsai-2.5-27B build on the <redacted> RTX 3060 Ti with MTP on and off, compared by tokens per second.",
+    "not_comparable_with_reason": "MTP on/off changes reasoning length, so wall time is not comparable; only tok/s is. The MTP-off build has no draft head, so draft acceptance is undefined there.",
+    "title": "PrismML Ternary-Bonsai-2.5-27B llama.cpp fork, decode tok/s, RTX 3060 Ti"
+  },
+  "other-bonsai-prismml-uncensored-v1": {
+    "comparable_with": [
+      "other-bonsai-prismml-uncensored-v1"
+    ],
+    "description": "Standalone uncensored PTQ1_0 build of the same model on the 3060 Ti: prefill and generation throughput without a draft head.",
+    "not_comparable_with_reason": "Different weights (baked-in residual, no MTP head) and no vision projector; not comparable with the MTP build.",
+    "title": "PrismML Ternary-Bonsai-2.5-27B Uncensored (PTQ1_0, no MTP head), RTX 3060 Ti"
+  },
+  "other-bonsai-prismml-vision-v1": {
+    "comparable_with": [
+      "other-bonsai-prismml-vision-v1"
+    ],
+    "description": "Vision path of the PrismML build on the 3060 Ti: image prompt prefill, generation throughput and MTP draft acceptance on a vision task.",
+    "not_comparable_with_reason": "Vision workload changes token counts and throughput; not comparable with the text-only decode methodology.",
+    "title": "PrismML Ternary-Bonsai-2.5-27B with BF16 mmproj, RTX 3060 Ti"
+  },
+  "other-ctx-agent-turn-ttft-v1": {
+    "comparable_with": [
+      "other-ctx-agent-turn-ttft-v1"
+    ],
+    "description": "A scripted multi-turn agent conversation (cold history, tool result continuation, retry, next user turn) driven through one profile on the 5090; per-turn TTFT in seconds, taken from the raw request timing rows.",
+    "not_comparable_with_reason": "Turn TTFT depends on prompt-cache state and history length, so it is comparable only between runs of the same profile and the same conversation script.",
+    "title": "Agent-turn TTFT through a local profile, ctx-resolution track, 2026-11-27"
+  },
+  "other-ctx-agent-workload-v1": {
+    "comparable_with": [
+      "other-ctx-agent-workload-v1"
+    ],
+    "description": "A fixed 3/8-file log-scanning workload run per profile with the cache on or off; per-task wall seconds plus truth-row accuracy.",
+    "not_comparable_with_reason": "Wall time is workload-shaped (file count, report size) and cache-state dependent; compare on/off within the same workload only.",
+    "title": "Scripted agent workload wall time and row accuracy, ctx-resolution track"
+  },
+  "other-ctx-deploy-validation-v1": {
+    "comparable_with": [
+      "other-ctx-deploy-validation-v1"
+    ],
+    "description": "A check list (Home reachable, watcher state, resolver plugin, compression thresholds, profile acceptance, cache tiers, resolver isolation) recorded as pass/fail with details.",
+    "not_comparable_with_reason": "Deployment validation, not a throughput benchmark: the pass counts say whether the deployment was consistent, not how fast any profile is.",
+    "title": "Inkling context-resolution deployment validation checks, 2026-11-27"
+  },
+  "other-ctxres-agent-workload-v1": {
+    "comparable_with": [
+      "other-ctxres-agent-workload-v1"
+    ],
+    "description": "Real Hermes agent run over 3, 8 and 24 log files with file tools: wall time, API calls, prompt tokens and report-row correctness, cache off versus on.",
+    "not_comparable_with_reason": "Wall time is dominated by model and tool latency; the cache-off/on difference is only meaningful per file count.",
+    "title": "Hermes agent workload with the Qwen prompt cache off and on"
+  },
+  "other-ctxres-qwen-cache-v1": {
+    "comparable_with": [
+      "other-ctxres-qwen-cache-v1"
+    ],
+    "description": "18-step agentic scenario set (tool-result continuation, next user turn, rewinds, identical repeat, interleaved sessions, long conversation, post-compaction, engine restart) measured with the prompt cache off and on.",
+    "not_comparable_with_reason": "Per-profile backend and context differ across files; only the on/off pair of the same profile and step is comparable.",
+    "title": "Qwen prompt-cache A/B on the ctx-resolution workload, tqserve and llama.cpp profiles"
+  },
+  "other-inferopt-baseline-v1": {
+    "comparable_with": [
+      "other-inferopt-baseline-v1"
+    ],
+    "description": "The InferenceOptimization workspace's baseline and Basalt-request metric artifacts: numeric leaves extracted generically from the raw JSON (dotted paths), plus the engine block (version 0.5.6, context 131072, kv fp8, spec 8, NVFP4).",
+    "not_comparable_with_reason": "Metric payload is a generic numeric sweep of the artifact, not a curated benchmark set; engine version and context differ from current production profiles.",
+    "title": "InferenceOptimization baseline runs on <redacted>-llm NVFP4, 2026-11-24"
+  },
+  "other-infopt-basalt-cache-audit-v1": {
+    "comparable_with": [
+      "other-infopt-basalt-cache-audit-v1"
+    ],
+    "description": "Cold versus warm prefix reuse across four prompt lengths plus session switching, measuring TTFT and KV read time.",
+    "not_comparable_with_reason": "Single-slot cache audit of one engine build; not comparable with multi-slot runs.",
+    "title": "Basalt 0.5.6 prefix-cache audit, single slot, RTX 5090"
+  },
+  "other-infopt-basalt-ceiling-v1": {
+    "comparable_with": [
+      "other-infopt-basalt-ceiling-v1"
+    ],
+    "description": "Modelled ceilings for the same engine and pack from measured VRAM and an assumed 1792 GB/s spec bandwidth, with no expert-union or spec-verify rows modelled.",
+    "not_comparable_with_reason": "An estimate with unmeasured bandwidth, not a measurement; excluded from ranking.",
+    "title": "Basalt 0.5.6 modelled decode/prefill ceilings (estimate)"
+  },
+  "other-infopt-basalt-decode-v1": {
+    "comparable_with": [
+      "other-infopt-basalt-decode-v1"
+    ],
+    "description": "Live baseline of the Basalt 0.5.6 engine (commit 1e205ae87c) serving Inkling-2-Mini Unbound NVFP4-q8 with fp8 KV at 131,072 context, one slot: short decode, cold prefill at three context sizes, prefix reuse, two-slot aggregate.",
+    "not_comparable_with_reason": "Basalt 0.5.6 with NVFP4 weights and a single slot; not comparable with the 0.7.0-era numbers for other packs.",
+    "title": "Basalt 0.5.6 single-slot decode/prefill baseline, RTX 5090, Inkling-2-Mini Unbound NVFP4-q8"
+  },
+  "other-magnitude-flashnext-quality-v1": {
+    "comparable_with": [
+      "other-magnitude-flashnext-quality-v1"
+    ],
+    "description": "Five local suites (reasoning, coding, IFEval, tools, agent) with programmatic checks.",
+    "not_comparable_with_reason": "Small suites with a hand-fixed grader; the Basalt comparison arm lives in the Inkling track and is not included here.",
+    "title": "Magnitude Qwen3.8 Flash Next local quality suite (medium and low effort)"
+  },
+  "other-magnitude-flashnext-v1": {
+    "comparable_with": [
+      "other-magnitude-flashnext-v1"
+    ],
+    "description": "Magnitude CLI 0.3.4 serving qwen3.8-flash-next:gguf:q2 (Q2_0 + shared Q8_0 MTP drafter) on the RTX 5090: clean-memory 66,678-token reproduction, 105K-token cold runs, and load-to-ready cost.",
+    "not_comparable_with_reason": "Round 1 used random-word filler prompts and its low decode is invalidated; only round-2 (Moby-Dick workload) rows are comparable.",
+    "title": "Qwen3.8 Flash Next (180B-A6B) Q2_0 through the Magnitude CLI, RTX 5090"
+  },
+  "other-magnitude-load-perf-v1": {
+    "comparable_with": [
+      "other-magnitude-load-perf-v1"
+    ],
+    "description": "Magnitude's own harness: cold/warm long-prompt requests (64k/128k/105k target tokens) plus a load-to-ready measurement with VRAM/RAM/SSD samples.",
+    "not_comparable_with_reason": "Prompt lengths differ per file (64k vs 105k vs 128k targets), so TTFT/prefill are comparable within a file, not across files; Q2/Q4 quantization also differs from the production NVFP4 profiles.",
+    "title": "Magnitude Qwen3.8 Flash Next (Q2/IQ4) load and long-prompt perf on the 3060 Ti"
+  },
+  "other-mellum-inherited-v1": {
+    "comparable_with": [
+      "other-mellum-inherited-v1"
+    ],
+    "description": "Numbers quoted verbatim from the <redacted> inference-optimization handoff; the exact results live in <path>/REPORT.md on <redacted>, which is not on this machine.",
+    "not_comparable_with_reason": "Inherited prose from a handoff on another machine; small samples, not proven end-to-end speedups, and not re-measured here.",
+    "title": "Mellum / <redacted> inference-optimization results, inherited prose (<redacted>-side artifacts)"
+  },
+  "other-mellum-prompt-size-v1": {
+    "comparable_with": [
+      "other-mellum-prompt-size-v1"
+    ],
+    "description": "Prompt-size savings from a workspace-instruction reduction and a native skill-index budget, and the change in isolated READY-turn time, for the Mellum provider.",
+    "not_comparable_with_reason": "Prompt-size measurements, not proven end-to-end speedups; run on <redacted> with small samples and no controlled re-run on <redacted>.",
+    "title": "Mellum prompt-size and READY-turn measurements (<redacted>-side session, reported)"
+  },
+  "other-vision-smolvlm2-live-loop-v1": {
+    "comparable_with": [
+      "other-vision-smolvlm2-live-loop-v1"
+    ],
+    "description": "60-second synthetic 30 fps stream sampled at 1 Hz (latest-frame-wins) through the SmolVLM2-500M video path, four prompt/window combinations, one process and one model load per run.",
+    "not_comparable_with_reason": "Change-prompt runs leave 50-90% of samples stale on arrival, so their latency is not comparable with the describe-prompt runs.",
+    "title": "SmolVLM2-500M simulated live loop, 60 s at 1 Hz, RTX 3060 Ti"
+  },
+  "other-vision-smolvlm2-multiimage-v1": {
+    "comparable_with": [
+      "other-vision-smolvlm2-multiimage-v1"
+    ],
+    "description": "Multi-image (1/2/4 image) path of SmolVLM2-500M on synthetic block fixtures with a keyword-correctness scorer.",
+    "not_comparable_with_reason": "n=1 per case, synthetic fixtures, lenient keyword scoring: capability claim only, not a throughput or accuracy benchmark for ranking.",
+    "title": "SmolVLM2-500M multi-image path, RTX 3060 Ti, 6 cases"
+  },
+  "other-vision-smolvlm2-video-perf-v1": {
+    "comparable_with": [
+      "other-vision-smolvlm2-video-perf-v1"
+    ],
+    "description": "Synthetic frame stacks of 1/2/4 frames through the SmolVLM2-500M video path on the RTX 3060 Ti (transformers 4.57.6, torch 2.8.0+cu126, bf16, sdpa), 10 repetitions per point, median e2e latency and median generation throughput.",
+    "not_comparable_with_reason": "Frame count changes generation length (23-36 output tokens), so e2e latency is not comparable across frame counts; only generation throughput (tok/s) is.",
+    "title": "SmolVLM2-500M video-path latency, RTX 3060 Ti, 10 reps per frame count"
+  },
+  "other-vision-smolvlm2-video-suite-v1": {
+    "comparable_with": [
+      "other-vision-smolvlm2-video-suite-v1"
+    ],
+    "description": "Nine-case video capability suite (change detection, static-scene discrimination, position reporting) scored by keyword match.",
+    "not_comparable_with_reason": "n=1 per case, synthetic fixtures, lenient keyword scoring: capability claim only.",
+    "title": "SmolVLM2-500M video capability suite, RTX 3060 Ti, 9 cases"
+  },
+  "other-vision-smolvlm2-webcam-v1": {
+    "comparable_with": [
+      "other-vision-smolvlm2-webcam-v1"
+    ],
+    "description": "Authorised webcam capture on 2026-11-18, real scene, 51 observations parsed from the run log (plus a separate 3-observation run on 2026-11-25 with a different capture setup).",
+    "not_comparable_with_reason": "The two webcam runs differ in session length, camera setup and baseline VRAM; they are not interchangeable.",
+    "title": "SmolVLM2-500M authorised live webcam session, RTX 3060 Ti"
+  },
+  "other-vision-v2-grounding-final-v1": {
+    "comparable_with": [
+      "other-vision-v2-grounding-final-v1"
+    ],
+    "description": "Grounding corpus (21 empty-scene premise cases + 18 clear-person cases + 18 occluded + 18 partial) scored with the final grounding rules shipped 2026-11-27.",
+    "not_comparable_with_reason": "In-sample corpus with rules tuned on it; the corpus was not changed between the v3a, v3b and final rule sets, so scores are not comparable across those versions.",
+    "title": "Vision v2 grounding corpus, final rule set, 25 camera-free cases x 3 questions"
+  },
+  "other-vision-v2-grounding-v3b-v1": {
+    "comparable_with": [
+      "other-vision-v2-grounding-v3b-v1"
+    ],
+    "description": "Same corpus scored with the v3b grounding rules (yes/no prompt changed to a description prompt).",
+    "not_comparable_with_reason": "Superseded by the final rule set; the corpus was tuned on it, so v3b and final scores are not comparable.",
+    "title": "Vision v2 grounding corpus, v3b rule set (description prompt), superseded"
+  },
+  "other-vision-v2-multiframe-q1-v1": {
+    "comparable_with": [
+      "other-vision-v2-multiframe-q1-v1"
+    ],
+    "description": "Frame-count and frame-width sweeps plus a 6-frame temporal task set for the Advanced vision backend, including one 6-frame call against six separate calls.",
+    "not_comparable_with_reason": "Per-frame token cost is a property of the vision projector at the tested resolution, not of the profile's shipped context setting.",
+    "title": "Qwen3.5-9B + mmproj multi-frame probe, RTX 3060 Ti (llama.cpp)"
+  },
+  "other-vision-v2-preview-ab-v1": {
+    "comparable_with": [
+      "other-vision-v2-preview-ab-v1"
+    ],
+    "description": "Identical question set run through the Fast (SmolVLM2-500M) and Advanced (Qwen3.5-9B Q4 + mmproj over llama.cpp) preview workers on the 3060 Ti; per-row VLM call time, worker wall time and process RSS.",
+    "not_comparable_with_reason": "The two arms run different models with different worker stacks, so latency differences are a profile comparison, not a controlled engine comparison.",
+    "title": "Vision v2 Fast vs Advanced preview A/B, RTX 3060 Ti, warm pass"
+  },
+  "other-vision-v2-temporal-hands-v1": {
+    "comparable_with": [
+      "other-vision-v2-temporal-hands-v1"
+    ],
+    "description": "End-to-end latency from a hand gesture happening to the model reporting it, over the live perception pipeline.",
+    "not_comparable_with_reason": "n=10 events in one session on one synthetic clip; no per-event ground truth beyond the deterministic frame diff.",
+    "title": "Vision v2 hand-event temporal latency, RTX 3060 Ti"
+  },
+  "qwen4-basalt070-ctx-ladder": {
+    "comparable_with": [
+      "qwen4-basalt070-ctx-ladder"
+    ],
+    "description": "One server per file with prompt length varied (not one server per context); single-needle retrieval, 1-2 seeds, max_tokens 48.",
+    "not_comparable_with_reason": "Different retrieval task, KV format and VRAM accounting from the llama.cpp ladders; '128K' here means a 128K prompt on a 256K server.",
+    "title": "Basalt v0.7.0 native populated-context retrieval ladder"
+  },
+  "qwen4-basalt070-decode": {
+    "comparable_with": [
+      "qwen4-basalt070-decode"
+    ],
+    "description": "Basalt 0.7.0 Windows build, --prefill 1536, --kv int8, --max-running 1, 16-prompt retrieval identity + short code/prose/struct decode.",
+    "not_comparable_with_reason": "A different engine build (Basalt WSL 60e7b913), llama.cpp or tqLLM changes both prefill policy and speculative identity; never compare across them.",
+    "title": "Qwen4 Basalt v0.7.0 native decode + identity"
+  },
+  "qwen4-basalt070-decode-ec256": {
+    "comparable_with": [
+      "qwen4-basalt070-decode-ec256"
+    ],
+    "description": "Same harness as qwen4-basalt070-decode but launched with --expert-cache 256 instead of --prefill 1536; superseded by the prefill workaround.",
+    "not_comparable_with_reason": "Decode under expert-cache is ~65% lower by construction; not a ranking input against --prefill 1536.",
+    "title": "Basalt v0.7.0 native, --expert-cache 256 workaround"
+  },
+  "qwen4-basalt070-functional": {
+    "comparable_with": [
+      "qwen4-basalt070-functional"
+    ],
+    "description": "Tool call + tool result, strict JSON schema, reasoning effort, vision probes, code exec, instruction following.",
+    "not_comparable_with_reason": "Run 1 and run 2 differ in maxItems/vision availability; compare run 2 only, and note the run-1 schema FAIL was a test-design artifact.",
+    "title": "Basalt v0.7.0 native functional/behavioural suite"
+  },
+  "qwen4-basalt070-integration": {
+    "comparable_with": [
+      "qwen4-basalt070-integration"
+    ],
+    "description": "Scratch watcher on :18099 over the 6 new profiles: start/ready/switch/off, lease and fail-safe checks.",
+    "not_comparable_with_reason": "Integration pass/fail, no performance numbers; never place beside decode throughput.",
+    "title": "Basalt v0.7.0 native watcher/lease integration e2e"
+  },
+  "qwen4-basalt070-prefill-chunk": {
+    "comparable_with": [
+      "qwen4-basalt070-prefill-chunk"
+    ],
+    "description": "Prefill tok/s against --prefill chunk size on one ~8.9K-token prompt.",
+    "not_comparable_with_reason": "Only 1536 and default are recoverable from raw; the 1024/512 figures have no artifact (see gaps.md).",
+    "title": "Basalt v0.7.0 native prefill chunk sweep"
+  },
+  "qwen4-basalt070-stage": {
+    "comparable_with": [
+      "qwen4-basalt070-stage"
+    ],
+    "description": "Direct `serve --config` launch per profile: load, health, effort, tool round trip, JSON schema, vision, populated retrieval at 0.9x ctx.",
+    "not_comparable_with_reason": "Complementary to (not a replicate of) the scratch-watcher e2e set, which uses a different launch path and profile set.",
+    "title": "Basalt v0.7.0 native per-profile staging acceptance"
+  },
+  "qwen4-basaltwsl": {
+    "comparable_with": [
+      "qwen4-basaltwsl"
+    ],
+    "description": "Same 16-prompt workload and decode harness, but a source build under WSL2 with default prefill chunking.",
+    "not_comparable_with_reason": "Native v0.7.0 gives 16/16 identity for MTP/DFlash2, this build 13/16 and 10/16; published decode medians were actually max-of-reps.",
+    "title": "Basalt source @60e7b913 under WSL2"
+  },
+  "qwen4-external": {
+    "comparable_with": [
+      "qwen4-external"
+    ],
+    "description": "Publisher decode-prefill set, Unsloth figure, Basalt doc claim, and the prior Inkling-on-Basalt-0.5.6 bar.",
+    "not_comparable_with_reason": "No local artifact; different model family (Inkling) or vendor claim: never inside a measured table.",
+    "title": "Qwen4 external / vendor / prior-project numbers"
+  },
+  "qwen4-llamacpp-ctx": {
+    "comparable_with": [
+      "qwen4-llamacpp-ctx"
+    ],
+    "description": "2-fact retrieval with distractors, KV f16/q8_0/q4_0, single seed per populated level above 134K.",
+    "not_comparable_with_reason": "Single-seed capacity demonstration, not a retrieval benchmark; the Basalt ladder is a different task and KV format.",
+    "title": "Qwen4 llama.cpp context ladder / chain (IQ4_XS + engram)"
+  },
+  "qwen4-llamacpp-decode": {
+    "comparable_with": [
+      "qwen4-llamacpp-decode"
+    ],
+    "description": "llama-server b12973, -np 1 -ngl 99 -fa on, GPU0 pinned; 512-token greedy code/prose x3 plus 8K/32K prefill.",
+    "not_comparable_with_reason": "KV f16 and different batch policy than the Basalt runs; tqLLM copy-drafting inflates repeats and is not a decode baseline.",
+    "title": "Qwen4 llama.cpp b12973 decode/prefill baseline"
+  },
+  "qwen4-llamacpp-fidelity": {
+    "comparable_with": [
+      "qwen4-llamacpp-fidelity"
+    ],
+    "description": "llama-perplexity / completion logprobs: prefix-window max dlogprob and 6x512-token chunk KLD against a saved reference.",
+    "not_comparable_with_reason": "KLD is distribution divergence, not task accuracy; quote the window with the number.",
+    "title": "Qwen4 llama.cpp fidelity (logprobs, KLD)"
+  },
+  "qwen4-llamacpp-integration": {
+    "comparable_with": [
+      "qwen4-llamacpp-integration"
+    ],
+    "description": "Per-profile start/identify/n_ctx/completion/reasoning/tool/off checks through the Home API.",
+    "not_comparable_with_reason": "Integration only, no performance numbers.",
+    "title": "Qwen4 llama.cpp <redacted> Home integration"
+  },
+  "qwen4-llamacpp-memory": {
+    "comparable_with": [
+      "qwen4-llamacpp-memory"
+    ],
+    "description": "Load-only sweeps over ctx x KV type; allocation and VRAM, no inference.",
+    "not_comparable_with_reason": "Allocation only; fit numbers for one pack do not transfer to another (stock IQ4_XS vs Unbound GGUF).",
+    "title": "Qwen4 llama.cpp KV allocation / VRAM fit probes"
+  },
+  "qwen4-llamacpp-screens": {
+    "comparable_with": [
+      "qwen4-llamacpp-screens"
+    ],
+    "description": "Multi-question multi-seed retrieval with a reasoning-effort sweep; saturated (all-correct).",
+    "not_comparable_with_reason": "tasks/min and J/correct were measured while a 78 GB download shared the SSD: pass/fail and draft acceptance only.",
+    "title": "Qwen4 llama.cpp 32K/128K retrieval screens"
+  },
+  "qwen4-tqllm": {
+    "comparable_with": [
+      "qwen4-tqllm"
+    ],
+    "description": "tqLLM 2.0.0 / research build a18eeb9a with copy-drafting controls on 32K context.",
+    "not_comparable_with_reason": "MTP is on by default and cross-request copy-drafting inflates exact repeats up to 2.7x; no clean spec-off baseline exists.",
+    "title": "tqLLM 2.0.0 research build"
+  }
+}

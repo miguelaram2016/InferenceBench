@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Dataset + docs (2026-12-06)
+Added `datasets/ledger-consolidated-2026-12-06/`: a sanitized `ib.ledger/1` export (517
+evidence-classed benchmark entries, 86 methodology ids) with a dataset card, and
+`docs/LEDGER.md` describing the ledger format, evidence classes and comparability rules.
+Produced by `ledger export` with the maintainer deny list; evidence paths are content
+hashes, raw artifacts stay private. No code changes; the dataset is plain JSONL.
+
 ## 0.2.0-alpha (2026-12-02) - first public release (experimental)
 First public snapshot with fresh git history; private development history, study data and session handoffs are not included. Added community files (CONTRIBUTING, SECURITY, ROADMAP, THIRD_PARTY_NOTICES, issue templates) and fmt/clippy/test CI. Version string is `0.2.0-alpha`.
 
