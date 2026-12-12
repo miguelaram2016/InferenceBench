@@ -4,7 +4,15 @@ One append-only manifest format + importer, for results that live in many places
 controlled runs, collector archives, upstream reports). `ib.record/1` stays untouched and is referenced
 as evidence.
 
-Format, importer and commands: `src/ledger.rs`. CLI: `inferencebench ledger ...`.
+> **Status: format specification only.** The `ledger` CLI described here is **not part of any public
+> release** (v0.2.0-alpha has no `ledger` subcommand and this repository does not contain
+> `src/ledger.rs`). It is maintainer tooling, documented so the published dataset
+> ([`datasets/ledger-consolidated-2026-12-06`](../datasets/ledger-consolidated-2026-12-06/README.md))
+> is reviewable. A sanitized public implementation is under evaluation for a future release
+> ([ROADMAP](../ROADMAP.md)). The dataset's entries are **maintainer-reported**, not independently
+> reproduced; read its README before comparing numbers.
+
+Format, importer and commands (private tooling): `src/ledger.rs`, `inferencebench ledger ...`.
 
 ## Format
 

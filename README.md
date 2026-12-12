@@ -187,6 +187,16 @@ cargo test --locked --release
 
 These commands reproduce the software checks, not the historical live benchmark numbers.
 
+## Dataset: consolidated benchmark ledger
+
+[`datasets/ledger-consolidated-2026-12-06`](datasets/ledger-consolidated-2026-12-06/README.md) is a sanitized export of 517 evidence-classed benchmark entries (2026-11-18 to 2026-12-06) from one workstation, in the `ib.ledger/1` format ([spec](docs/LEDGER.md)).
+
+- **Maintainer-reported, not independently reproduced.** Raw artifacts stay private; only SHA-256 digests are published.
+- **Evidence classes:** measured 395, experimental 108, invalidated 8 (do not use), inherited 2 and external 4 (citations, not measurements).
+- **Matching `methodology_id` is not enough to compare two entries:** hardware, engine build, context allocation, quantization and workload must also match. The dataset README lists the full checklist.
+- **The `ledger` CLI is not in v0.2.0-alpha.** The data is plain JSONL; a public implementation is a [roadmap](ROADMAP.md) candidate.
+- **Licensing:** repository MIT; no separate data license chosen; model licenses not audited; external figures lack public URLs.
+
 ## Scope and limitations
 
 - The `compare` command, paired statistical analysis and HTML reports are planned.
@@ -223,6 +233,8 @@ Feedback about measurement accuracy, reproducibility and documentation is as wel
 | [Security](SECURITY.md) | Security policy |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community expectations |
 | [Sample dataset](datasets/mock-pipeline-2026-12-02/README.md) | Sanitized synthetic-server run with config and hardware metadata |
+| [Consolidated ledger dataset](datasets/ledger-consolidated-2026-12-06/README.md) | 517 maintainer-reported, evidence-classed entries; provenance, comparability and license notes |
+| [Ledger format](docs/LEDGER.md) | `ib.ledger/1` specification (CLI not in the public release) |
 
 ## License
 
