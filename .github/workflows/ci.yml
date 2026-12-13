@@ -37,6 +37,17 @@ jobs:
       - name: Validate seed records
         shell: bash
         run: ./target/release/inferencebench validate data-seed/*.jsonl
+  dataset:
+    name: dataset validation
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dtolnay/rust-toolchain@stable
+    - run: cargo build --locked --release --bin inferencebench
+    - name: Validate published ledger dataset
+      run: ./target/release/inferencebench ledger validate datasets/ledger-consolidated-2026-12-06/ledger.jsonl
+    - name: Dataset card counts and checksums match
+      run: cargo test --locked --release --test ledger_dataset
   no-tls:
     name: pure-Rust build (no TLS)
     runs-on: ubuntu-latest
