@@ -12,7 +12,16 @@ as evidence.
 > ([ROADMAP](../ROADMAP.md)). The dataset's entries are **maintainer-reported**, not independently
 > reproduced; read its README before comparing numbers.
 
-Format, importer and commands: maintainer tooling (private). Public read-only commands are in development on the `v0.3-ledger` branch, unreleased.
+Importer and exporter are maintainer tooling and are not published. Read-only commands are in development on the `v0.3-ledger` branch (**unreleased**; not in v0.2.0-alpha):
+
+```sh
+inferencebench ledger validate <ledger.jsonl> [--methodologies m.json] [--deny-file words.txt]
+inferencebench ledger report   <ledger.jsonl>
+inferencebench ledger filter   <ledger.jsonl> [--class C] [--methodology M] [--family F] [--profile P] [--ctx N]
+inferencebench ledger compare  <ledger.jsonl> <ledger_id A> <ledger_id B> --vary config.spec_method
+```
+
+`validate` checks required fields and types, unique `ledger_id`, evidence-class values, defined methodology ids, `comparable_with` references, 64-hex evidence digests, `invalidation.reason` on invalidated entries, and the privacy classes of `inferencebench scan` (paths, tailnet hosts, public IPs, bearer tokens, plus any `--deny-file` words). The other commands refuse to run on a file that does not validate. `compare` is the controlled A/B check described in the dataset README: it refuses unless both entries are `measured` (or both `experimental`), the methodologies match or list each other, and exactly the `--vary` condition differs. It does not compute significance.
 
 ## Format
 

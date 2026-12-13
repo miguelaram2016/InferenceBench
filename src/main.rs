@@ -2,8 +2,8 @@ use anyhow::{bail, Context, Result};
 use clap::Parser;
 use config::Config;
 use inferencebench::{
-    collect, config, fetch, hermes, ingest, pack, provenance, records, report, sanitize, transport,
-    workloads,
+    collect, config, fetch, hermes, ingest, ledger, pack, provenance, records, report, sanitize,
+    transport, workloads,
 };
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -95,6 +95,9 @@ enum Cmd {
     /// Hermes agentic-suite results: import native hermes-<tag>.jsonl as trial records, verify aggregates against the original report
     #[command(subcommand)]
     Hermes(HermesCmd),
+    /// Read-only `ib.ledger/1` dataset tools: validate | report | filter | compare (experimental, unreleased)
+    #[command(subcommand)]
+    Ledger(LedgerCmd),
     /// Pre-publication scan: list files (text only) that still contain paths, account/host names, tailnet names, IPs or bearer tokens. Exit 1 if any.
     Scan {
         #[arg(long = "deny")]
@@ -149,6 +152,54 @@ enum Cmd {
         #[arg(long = "deny")]
         deny: Vec<String>,
         files: Vec<PathBuf>,
+    },
+}
+
+#[derive(clap::Subcommand)]
+enum LedgerCmd {
+    /// Check shape, unique ids, methodology references, evidence hashes and privacy. Exit 1 on any finding.
+    Validate {
+        file: PathBuf,
+        /// default: methodologies.json next to the ledger file
+        #[arg(long)]
+        methodologies: Option<PathBuf>,
+        /// file with one private word per line that must not appear
+        #[arg(long)]
+        deny_file: Option<PathBuf>,
+    },
+    /// Counts by evidence class, model family and methodology (validates first).
+    Report {
+        file: PathBuf,
+        #[arg(long)]
+        methodologies: Option<PathBuf>,
+    },
+    /// Print matching entries as JSON lines (validates first).
+    Filter {
+        file: PathBuf,
+        #[arg(long)]
+        methodologies: Option<PathBuf>,
+        #[arg(long)]
+        class: Option<String>,
+        #[arg(long)]
+        methodology: Option<String>,
+        #[arg(long)]
+        family: Option<String>,
+        #[arg(long)]
+        profile: Option<String>,
+        /// config.ctx_allocated
+        #[arg(long)]
+        ctx: Option<u64>,
+    },
+    /// Controlled A/B comparison: refuses unless exactly the `--vary` condition differs.
+    Compare {
+        file: PathBuf,
+        a: String,
+        b: String,
+        /// dotted path of the single changed condition, e.g. config.spec_method
+        #[arg(long)]
+        vary: String,
+        #[arg(long)]
+        methodologies: Option<PathBuf>,
     },
 }
 
@@ -218,6 +269,63 @@ fn experimental(what: &str) -> Result<()> {
         return Ok(());
     }
     bail!("`{what}` is EXPERIMENTAL and unsupported in v0.2 (unbounded range reads, same-length files trusted). Set IB_EXPERIMENTAL=1 to use it anyway")
+}
+
+fn ledger_cmd(c: LedgerCmd) -> Result<()> {
+    match c {
+        LedgerCmd::Validate {
+            file,
+            methodologies,
+            deny_file,
+        } => {
+            let deny = ledger::read_deny_file(deny_file.as_deref())?;
+            println!(
+                "{}",
+                ledger::run_validate(&file, methodologies.as_deref(), &deny)?
+            );
+        }
+        LedgerCmd::Report {
+            file,
+            methodologies,
+        } => {
+            print!(
+                "{}",
+                ledger::report(&ledger::open(&file, methodologies.as_deref(), &[])?)
+            );
+        }
+        LedgerCmd::Filter {
+            file,
+            methodologies,
+            class,
+            methodology,
+            family,
+            profile,
+            ctx,
+        } => {
+            let l = ledger::open(&file, methodologies.as_deref(), &[])?;
+            let f = ledger::Filter {
+                class,
+                methodology,
+                family,
+                profile,
+                ctx,
+            };
+            for line in ledger::filter(&l, &f) {
+                println!("{line}");
+            }
+        }
+        LedgerCmd::Compare {
+            file,
+            a,
+            b,
+            vary,
+            methodologies,
+        } => {
+            let l = ledger::open(&file, methodologies.as_deref(), &[])?;
+            print!("{}", ledger::compare(&l, &a, &b, &vary)?);
+        }
+    }
+    Ok(())
 }
 
 fn pack_cmd(c: PackCmd) -> Result<()> {
@@ -772,6 +880,7 @@ async fn amain(cmd: Cmd) -> Result<()> {
             Ok(())
         }
         Cmd::Pack(c) => pack_cmd(c),
+        Cmd::Ledger(c) => ledger_cmd(c),
         Cmd::Hermes(HermesCmd::Import { input, out, meta }) => {
             let r = hermes::import(&input, &out, meta.as_deref())?;
             println!("{}: {r}", out.display());

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Ledger read-only tools (v0.3 development, 2026-12-13)
+Added `inferencebench ledger validate|report|filter|compare` for `ib.ledger/1` files (no importer, exporter or generators), a `dataset validation` CI job, and `tests/ledger_dataset.rs`, which checks that the published dataset validates and that its card's counts and sha256 values are current. Unreleased; no version bump.
+
 ### Dataset + docs (2026-12-06)
 Added `datasets/ledger-consolidated-2026-12-06/`: a sanitized `ib.ledger/1` export (513
 evidence-classed benchmark entries, 85 methodology ids; four third-party `external` entries

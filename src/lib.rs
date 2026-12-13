@@ -7,6 +7,7 @@ pub mod gpu;
 pub mod grade;
 pub mod hermes;
 pub mod ingest;
+pub mod ledger;
 pub mod pack;
 pub mod provenance;
 pub mod records;
