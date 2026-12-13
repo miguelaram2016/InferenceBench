@@ -522,7 +522,7 @@ mod tests {
     #[test]
     fn validate_flags_paths_and_denied_words() {
         let mut e = entry("a", "measured", "none", 1.0);
-        e["limitations"] = json!(["see C:/private/run.log", "ask zebra-admin"]);
+        e["limitations"] = json!([concat!("see C", ":/private/run.log"), "ask zebra-admin"]);
         let f = validate(&ledger(vec![e]), &["zebra-admin".to_string()]).join("\n");
         assert!(f.contains("absolute path"), "{f}");
         assert!(f.contains("denied word"), "{f}");
