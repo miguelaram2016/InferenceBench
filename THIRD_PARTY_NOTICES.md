@@ -1,6 +1,6 @@
 # Third-party notices
 
-InferenceBench itself is MIT licensed (`LICENSE`). MIT is compatible with everything below.
+InferenceBench software is MIT licensed (`LICENSE`). MIT is compatible with everything below. The dataset in `datasets/ledger-consolidated-2026-12-06/` is licensed CC BY 4.0 (see its `LICENSE-CC-BY-4.0.txt`); it contains no third-party material.
 
 ## Code adapted into this repository
 `src/pack.rs` (experimental, gated by `IB_EXPERIMENTAL=1`) is a Rust port that includes logic adapted from the helpers `q8_0.py` and `model_file.py` of **Basalt**, which is MIT licensed:
