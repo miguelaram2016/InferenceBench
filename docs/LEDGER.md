@@ -12,7 +12,7 @@ as evidence.
 > ([ROADMAP](../ROADMAP.md)). The dataset's entries are **maintainer-reported**, not independently
 > reproduced; read its README before comparing numbers.
 
-Format, importer and commands (private tooling): `src/ledger.rs`, `inferencebench ledger ...`.
+Format, importer and commands: maintainer tooling (private). Public read-only commands are in development on the `v0.3-ledger` branch, unreleased.
 
 ## Format
 

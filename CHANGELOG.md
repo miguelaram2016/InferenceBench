@@ -3,8 +3,10 @@
 ## Unreleased
 
 ### Dataset + docs (2026-12-06)
-Added `datasets/ledger-consolidated-2026-12-06/`: a sanitized `ib.ledger/1` export (517
-evidence-classed benchmark entries, 86 methodology ids) with a dataset card, and
+Added `datasets/ledger-consolidated-2026-12-06/`: a sanitized `ib.ledger/1` export (513
+evidence-classed benchmark entries, 85 methodology ids; four third-party `external` entries
+were excluded as unsourceable; data licensed CC BY 4.0, software stays MIT; controlled A/B
+comparison rules added) with a dataset card, and
 `docs/LEDGER.md` describing the ledger format, evidence classes and comparability rules.
 Produced by `ledger export` with the maintainer deny list; evidence paths are content
 hashes, raw artifacts stay private. No code changes; the dataset is plain JSONL. The `ledger` CLI is **not** in this or any

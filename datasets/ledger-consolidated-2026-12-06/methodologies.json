@@ -623,14 +623,6 @@
     "not_comparable_with_reason": "Native v0.7.0 gives 16/16 identity for MTP/DFlash2, this build 13/16 and 10/16; published decode medians were actually max-of-reps.",
     "title": "Basalt source @60e7b913 under WSL2"
   },
-  "qwen4-external": {
-    "comparable_with": [
-      "qwen4-external"
-    ],
-    "description": "Publisher decode-prefill set, Unsloth figure, Basalt doc claim, and the prior Inkling-on-Basalt-0.5.6 bar.",
-    "not_comparable_with_reason": "No local artifact; different model family (Inkling) or vendor claim: never inside a measured table.",
-    "title": "Qwen4 external / vendor / prior-project numbers"
-  },
   "qwen4-llamacpp-ctx": {
     "comparable_with": [
       "qwen4-llamacpp-ctx"
