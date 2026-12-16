@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Offloaded-model benchmarking (2026-12-16)
+Added `inferencebench offload-summary` (`src/offload.rs`, 2 unit tests): summarizes a Windows `typeperf` CSV and an optional `nvidia-smi` CSV into RAM-available minimum, pagefile and paging peaks, process working set, SSD read rate and latency over active samples, and VRAM/GPU peaks; counters absent from the CSV stay `null`. `docs/OFFLOAD.md` records the placement, cold-versus-warm and end-to-end-time conventions for SSD-backed and MoE/Engram-offloaded models and the measurement traps found while evaluating one. No change to existing commands, records or methodology.
+
 ### Dataset + docs (2026-12-06)
 Added `datasets/ledger-consolidated-2026-12-06/`: a sanitized `ib.ledger/1` export (513
 evidence-classed benchmark entries, 85 methodology ids; four third-party `external` entries

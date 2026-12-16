@@ -126,6 +126,17 @@ enum Cmd {
     Inventory { dir: PathBuf },
     /// Client-vs-server decode-rate ratio by output length from recorded runs (evidence for min_decode_tokens); markdown table
     DecodeBias { dirs: Vec<PathBuf> },
+    /// RAM/pagefile/SSD/VRAM summary of an offloaded or SSD-backed run from sample CSVs (typeperf + optional nvidia-smi); unavailable counters stay null
+    OffloadSummary {
+        /// typeperf CSV (Available MBytes, Paging File % Usage, Pages Input/sec, Disk Read Bytes/sec, Avg. Disk sec/Read, process Working Set)
+        sys_csv: PathBuf,
+        /// nvidia-smi CSV (timestamp,memory.used,utilization.gpu,power.draw)
+        #[arg(long)]
+        gpu_csv: Option<PathBuf>,
+        /// write the JSON here (new file, never overwritten) instead of stdout
+        #[arg(long)]
+        json: Option<PathBuf>,
+    },
     /// Telemetry on/off A/B against a live endpoint (needs the API key env the config names)
     TelemetryOverhead {
         config: PathBuf,
@@ -753,6 +764,29 @@ async fn amain(cmd: Cmd) -> Result<()> {
         }
         Cmd::ImportBatch { sources, out } => {
             inferencebench::tools::import_batch(&sources, &out).map(|_| ())
+        }
+        Cmd::OffloadSummary {
+            sys_csv,
+            gpu_csv,
+            json,
+        } => {
+            let rd =
+                |p: &PathBuf| std::fs::read(p).map(|b| String::from_utf8_lossy(&b).into_owned());
+            let g = gpu_csv.as_ref().map(rd).transpose()?;
+            let v = inferencebench::offload::summarize(&rd(&sys_csv)?, g.as_deref())?;
+            let s = serde_json::to_string_pretty(&v)?;
+            match json {
+                Some(p) => {
+                    use std::io::Write;
+                    let mut f = std::fs::OpenOptions::new()
+                        .write(true)
+                        .create_new(true)
+                        .open(&p)?;
+                    f.write_all(s.as_bytes())?;
+                }
+                None => println!("{s}"),
+            }
+            Ok(())
         }
         Cmd::DecodeBias { dirs } => {
             print!("{}", inferencebench::tools::decode_bias(&dirs)?);
