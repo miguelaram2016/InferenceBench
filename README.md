@@ -225,6 +225,7 @@ Feedback about measurement accuracy, reproducibility and documentation is as wel
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Components, binaries and capability status |
 | [Methodology](docs/METHODOLOGY.md) | Definitions, metric sources and estimator caveats |
+| [Offloaded models](docs/OFFLOAD.md) | Benchmarking SSD-backed or expert-offloaded models; the `offload-summary` command |
 | [Compatibility](docs/COMPATIBILITY.md) | Runtime validation and reproduction commands |
 | [Record schema](schema/ib.record.v1.md) | Structured benchmark record format |
 | [Known limitations](docs/KNOWN-LIMITATIONS.md) | Experimental features, risks and review findings |

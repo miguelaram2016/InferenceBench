@@ -3,9 +3,9 @@
 For models whose weights do not fit RAM + VRAM (MoE expert offload, Engram/n-gram tables streamed from NVMe). Written from the
 DeepSeek-V4.1-Flash-1214 UD-IQ1_M evaluation; nothing here is specific to that model.
 
-## What to record (per run, beside the usual `ib.record/1` / ledger fields)
+## What to record (per run, beside the usual `ib.record/1` fields)
 - **Placement**: which tensors live where (experts in host memory, table on NVMe), the GPU expert-cache size and CPU share, load mode
-  (`mmap`, `dio`, pinned amount), thread count. Put it under `config.offload` in the ledger row.
+  (`mmap`, `dio`, pinned amount), thread count. If you keep results in an `ib.ledger/1`-style dataset ([format](LEDGER.md); the `ledger` CLI is not part of the public release), put it under `config.offload`.
 - **Storage**: model size on disk, which shard is the table, device class. Never publish absolute paths.
 - **Cold vs warm**: separate rows. Without an elevated cache flush the OS page cache stays warm, so say exactly what "cold" means
   (here: first inference after download, slot prompt cache empty). Do not claim a true cold-SSD number you did not force.
@@ -31,4 +31,4 @@ nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format
   ~4 GiB of a 32 GiB card.
 - Sweep the cache size and the CPU share of misses on your own hardware; a nonzero CPU share was clearly slower here.
 - Do not compare against Hermes-driven suites (hermes-short) unless the same suite ran on the candidate; direct-API tasks are a
-  different methodology and the ledger methodology must say `not_comparable_with`.
+  different methodology; say so in the methodology note (`not_comparable_with` in the ledger format).
