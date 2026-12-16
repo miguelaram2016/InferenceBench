@@ -9,13 +9,14 @@
 
 ## Layout
 ```
-src/main.rs          CLI: run | import | ingest | collect | fetch | pack | report | validate | export
+src/main.rs          CLI: run | import | ingest | collect | fetch | pack | report | validate | export | offload-summary
 src/transport.rs     one streaming request (SSE, reasoning/tool-call/usage/timings parsing, cancel, timeout); client decode estimate
 src/workloads.rs     chat | tasks | context_scale | agent workloads, summaries, distribution stats
 src/grade.rs         versioned graders: exact, contains, number, json_keys, tool_call, python_exec (optional Python)
 src/provenance.rs    system/runtime/model identity (sha256 cached), native probes/rows, telemetry thread;  src/gpu.rs  NVML discovery + sampling
 src/records.rs       ib.record/1 import + validate;  src/ingest.rs  archive verification + import;  src/collect.rs  portable collector
 src/fetch.rs         safetensors HTTP range download;  src/pack.rs  Basalt pack prove/verify/patch/rebuild-verify;  src/report.rs  run views
+src/offload.rs       RAM/pagefile/SSD/VRAM summary of SSD-backed or expert-offloaded runs from sample CSVs (`offload-summary`); unit-tested; docs/OFFLOAD.md
 src/sanitize.rs      allowlist projection + pattern redaction + leak scan (export)
 src/bin/ib-mock.rs ib-scratch.rs ib-selfbench.rs   synthetic server, scratch-server launcher, benchmark of the benchmark
 tests/e2e.rs         end-to-end tests (real binary vs ib-mock);  tests/pack_parity.rs  pack parity tests (real-data tests opt-in via IB_PACK_PARITY=1)
